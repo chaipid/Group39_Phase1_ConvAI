@@ -1,0 +1,5 @@
+# runtime artefacts only at the repository root (src/custody_assistant/data/ holds required training data and must be committed)
+/logs/
+/data/
+__pycache__/
+*.pyc
