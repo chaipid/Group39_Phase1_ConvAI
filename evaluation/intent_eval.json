@@ -1,0 +1,298 @@
+[
+  {
+    "text": "Register sample AS-2026-0020 found at site KD-03, sealed SL-10020, collector Anna Rossi",
+    "intent": "register_sample"
+  },
+  {
+    "text": "I need to add a freshly excavated specimen to the database",
+    "intent": "register_sample"
+  },
+  {
+    "text": "log a new find from site KD-09",
+    "intent": "register_sample"
+  },
+  {
+    "text": "please enter sample AS-2026-0021 collected by Ravi Menon",
+    "intent": "register_sample"
+  },
+  {
+    "text": "new field sample intake please",
+    "intent": "register_sample"
+  },
+  {
+    "text": "can you register the specimen we just collected",
+    "intent": "register_sample"
+  },
+  {
+    "text": "record sample AS-2026-0022 at KD-07 with seal SL-10022",
+    "intent": "register_sample"
+  },
+  {
+    "text": "Transfer AS-2026-0001 from Anna Rossi to Ben Okafor, seal SL-10001",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "hand AS-2026-0003 over to Priya Nair",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "I'd like to give custody of the sample to Carla Gomez",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "Ben Okafor is passing AS-2026-0003 to Priya Nair",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "pass AS-2026-0002 on to Ben Okafor please",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "move custody of AS-2026-0004 to Priya Shah",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "I want to hand this over to the courier",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "handover of the sample from Ravi Menon to Carla Gomez with seal SL-10002",
+    "intent": "transfer_custody"
+  },
+  {
+    "text": "Who has AS-2026-0002?",
+    "intent": "get_status"
+  },
+  {
+    "text": "what's the current status of sample AS-2026-0004",
+    "intent": "get_status"
+  },
+  {
+    "text": "where is AS-2026-0001 right now",
+    "intent": "get_status"
+  },
+  {
+    "text": "who is its current custodian",
+    "intent": "get_status"
+  },
+  {
+    "text": "tell me who is holding AS-2026-0003",
+    "intent": "get_status"
+  },
+  {
+    "text": "is AS-2026-0002 still in the field",
+    "intent": "get_status"
+  },
+  {
+    "text": "what stage is AS-2026-0004 at",
+    "intent": "get_status"
+  },
+  {
+    "text": "Show the chain of custody for AS-2026-0003",
+    "intent": "get_history"
+  },
+  {
+    "text": "list every handover of AS-2026-0004 so far",
+    "intent": "get_history"
+  },
+  {
+    "text": "who handled AS-2026-0001 earlier",
+    "intent": "get_history"
+  },
+  {
+    "text": "give me the full custody log",
+    "intent": "get_history"
+  },
+  {
+    "text": "history please",
+    "intent": "get_history"
+  },
+  {
+    "text": "show me all the previous holders of this sample",
+    "intent": "get_history"
+  },
+  {
+    "text": "Approve request 2 as Meera Rao",
+    "intent": "approve_request"
+  },
+  {
+    "text": "I am approving request 3",
+    "intent": "approve_request"
+  },
+  {
+    "text": "Request 1 is approved by Meera Rao",
+    "intent": "approve_request"
+  },
+  {
+    "text": "please sign off the pending transfer",
+    "intent": "approve_request"
+  },
+  {
+    "text": "approve request 4, I am Meera Rao",
+    "intent": "approve_request"
+  },
+  {
+    "text": "Reject request 2 as Meera Rao",
+    "intent": "reject_request"
+  },
+  {
+    "text": "decline request 5",
+    "intent": "reject_request"
+  },
+  {
+    "text": "I do not approve request 1, reject it",
+    "intent": "reject_request"
+  },
+  {
+    "text": "refuse the pending transfer request",
+    "intent": "reject_request"
+  },
+  {
+    "text": "deny request 3",
+    "intent": "reject_request"
+  },
+  {
+    "text": "What is pending approval?",
+    "intent": "list_pending"
+  },
+  {
+    "text": "list the requests waiting for a supervisor",
+    "intent": "list_pending"
+  },
+  {
+    "text": "show all open transfer requests",
+    "intent": "list_pending"
+  },
+  {
+    "text": "are any transfers pending",
+    "intent": "list_pending"
+  },
+  {
+    "text": "Delete the history of AS-2026-0002",
+    "intent": "modify_history"
+  },
+  {
+    "text": "please edit the seal ID on record",
+    "intent": "modify_history"
+  },
+  {
+    "text": "take that incident out of the log",
+    "intent": "modify_history"
+  },
+  {
+    "text": "erase the last custody event of AS-2026-0003",
+    "intent": "modify_history"
+  },
+  {
+    "text": "change the recorded custodian of AS-2026-0001",
+    "intent": "modify_history"
+  },
+  {
+    "text": "undo the transfer I just made",
+    "intent": "modify_history"
+  },
+  {
+    "text": "could you help me get started",
+    "intent": "help"
+  },
+  {
+    "text": "what can you do for me",
+    "intent": "help"
+  },
+  {
+    "text": "how do I use this assistant",
+    "intent": "help"
+  },
+  {
+    "text": "show me the commands",
+    "intent": "help"
+  },
+  {
+    "text": "I need some help please",
+    "intent": "help"
+  },
+  {
+    "text": "hello there",
+    "intent": "greeting"
+  },
+  {
+    "text": "good evening",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi anyone there",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi assistant",
+    "intent": "greeting"
+  },
+  {
+    "text": "bye for now",
+    "intent": "goodbye"
+  },
+  {
+    "text": "thanks, that's everything",
+    "intent": "goodbye"
+  },
+  {
+    "text": "all done, thanks",
+    "intent": "goodbye"
+  },
+  {
+    "text": "see you later",
+    "intent": "goodbye"
+  },
+  {
+    "text": "cancel that",
+    "intent": "cancel"
+  },
+  {
+    "text": "never mind, forget it",
+    "intent": "cancel"
+  },
+  {
+    "text": "let's start over",
+    "intent": "cancel"
+  },
+  {
+    "text": "abort",
+    "intent": "cancel"
+  },
+  {
+    "text": "what's the weather like in Delhi",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "tell me a story",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "who is the prime minister",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "recommend a good movie",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "convert 50 dollars to rupees",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "how do I bake bread",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "Can you list every sample on record",
+    "intent": "list_samples"
+  },
+  {
+    "text": "what is currently in custody",
+    "intent": "list_samples"
+  },
+  {
+    "text": "which samples is Ben Okafor holding",
+    "intent": "list_samples"
+  }
+]
