@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Figure 6: dialogue state and transitions"><defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><rect x="30" y="200" width="140" height="70" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="100.0" y="223.0" text-anchor="middle" font-size="12" font-weight="bold">Idle</text>
+<text x="100.0" y="239.0" text-anchor="middle" font-size="12" font-weight="normal">no draft, no</text>
+<text x="100.0" y="255.0" text-anchor="middle" font-size="12" font-weight="normal">pending question</text>
+<rect x="250" y="200" width="200" height="70" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="350.0" y="223.0" text-anchor="middle" font-size="12" font-weight="bold">Collecting slots</text>
+<text x="350.0" y="239.0" text-anchor="middle" font-size="12" font-weight="normal">ask first missing slot,</text>
+<text x="350.0" y="255.0" text-anchor="middle" font-size="12" font-weight="normal">never re-ask known ones</text>
+<rect x="520" y="200" width="190" height="70" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="615.0" y="231.0" text-anchor="middle" font-size="12" font-weight="bold">Awaiting confirmation</text>
+<text x="615.0" y="247.0" text-anchor="middle" font-size="12" font-weight="normal">pending = confirm</text>
+<rect x="780" y="200" width="160" height="70" rx="8" fill="#ffe5b4" stroke="#333"/>
+<text x="860.0" y="231.0" text-anchor="middle" font-size="12" font-weight="bold">Execute tool</text>
+<text x="860.0" y="247.0" text-anchor="middle" font-size="12" font-weight="normal">returns ToolResult</text>
+<rect x="30" y="40" width="180" height="80" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="120.0" y="68.0" text-anchor="middle" font-size="12" font-weight="bold">Intent check</text>
+<text x="120.0" y="84.0" text-anchor="middle" font-size="12" font-weight="normal">pending = intent_check</text>
+<text x="120.0" y="100.0" text-anchor="middle" font-size="12" font-weight="normal">confidence 0.35 - 0.6</text>
+<rect x="250" y="340" width="200" height="80" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="350.0" y="368.0" text-anchor="middle" font-size="12" font-weight="bold">Awaiting pick</text>
+<text x="350.0" y="384.0" text-anchor="middle" font-size="12" font-weight="normal">pending = pick_custodian</text>
+<text x="350.0" y="400.0" text-anchor="middle" font-size="12" font-weight="normal">ambiguous first name</text>
+<rect x="780" y="340" width="160" height="70" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="860.0" y="363.0" text-anchor="middle" font-size="12" font-weight="bold">Reply</text>
+<text x="860.0" y="379.0" text-anchor="middle" font-size="12" font-weight="normal">from ToolResult status;</text>
+<text x="860.0" y="395.0" text-anchor="middle" font-size="12" font-weight="normal">draft cleared</text>
+<line x1="170" y1="235" x2="250" y2="235" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="210.0" y="227.0" font-size="11" text-anchor="middle" fill="#444">task &gt;= 0.6</text>
+<line x1="450" y1="235" x2="520" y2="235" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="485.0" y="227.0" font-size="11" text-anchor="middle" fill="#444">all slots</text>
+<line x1="710" y1="235" x2="780" y2="235" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="745.0" y="227.0" font-size="11" text-anchor="middle" fill="#444">yes</text>
+<line x1="860" y1="270" x2="860" y2="340" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="100" y1="200" x2="100" y2="120" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="72.0" y="155.0" font-size="11" text-anchor="middle" fill="#444">unsure</text>
+<line x1="210" y1="80" x2="300" y2="200" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="247.0" y="135.0" font-size="11" text-anchor="middle" fill="#444">yes</text>
+<line x1="350" y1="270" x2="350" y2="340" stroke="#333" stroke-width="1.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="468.0" y="320.0" font-size="11" text-anchor="middle" fill="#444">ambiguous name / answer</text>
+<polyline points="615,270 615,305 100,305 100,272" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="215" y="297" font-size="11" text-anchor="middle" fill="#444">no / cancel / user moves on</text>
+<text x="30" y="455" font-size="11" text-anchor="start" fill="#222">Yes/no is honoured only while a question is pending, so a stray 'yes' can never trigger an action. A different task mid-draft replaces the draft.</text></svg>

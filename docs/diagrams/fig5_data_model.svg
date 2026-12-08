@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Figure 5: data model"><defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><rect x="20" y="20" width="240" height="126" rx="8" fill="#fff" stroke="#333"/>
+<rect x="20" y="20" width="240" height="26" rx="8" fill="#ffe5b4" stroke="#333"/>
+<text x="140" y="38" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">custodians</text>
+<text x="30" y="66" font-size="11" text-anchor="start" fill="#222">PK custodian_id</text>
+<text x="30" y="84" font-size="11" text-anchor="start" fill="#222">name (unique)</text>
+<text x="30" y="102" font-size="11" text-anchor="start" fill="#222">role (COLLECTOR, COURIER,</text>
+<text x="30" y="120" font-size="11" text-anchor="start" fill="#222">     LAB_TECH, ARCHIVIST, SUPERVISOR)</text>
+<text x="30" y="138" font-size="11" text-anchor="start" fill="#222">active</text>
+<rect x="400" y="20" width="240" height="162" rx="8" fill="#fff" stroke="#333"/>
+<rect x="400" y="20" width="240" height="26" rx="8" fill="#ffe5b4" stroke="#333"/>
+<text x="520" y="38" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">samples</text>
+<text x="410" y="66" font-size="11" text-anchor="start" fill="#222">PK sample_id</text>
+<text x="410" y="84" font-size="11" text-anchor="start" fill="#222">site_code</text>
+<text x="410" y="102" font-size="11" text-anchor="start" fill="#222">seal_id (unique)</text>
+<text x="410" y="120" font-size="11" text-anchor="start" fill="#222">FK current_custodian_id</text>
+<text x="410" y="138" font-size="11" text-anchor="start" fill="#222">stage (FIELD..STORAGE)</text>
+<text x="410" y="156" font-size="11" text-anchor="start" fill="#222">status (ACTIVE, COMPROMISED)</text>
+<text x="410" y="174" font-size="11" text-anchor="start" fill="#222">created_at</text>
+<rect x="780" y="20" width="240" height="144" rx="8" fill="#fff" stroke="#333"/>
+<rect x="780" y="20" width="240" height="26" rx="8" fill="#ffe5b4" stroke="#333"/>
+<text x="900" y="38" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">incidents</text>
+<text x="790" y="66" font-size="11" text-anchor="start" fill="#222">PK incident_id</text>
+<text x="790" y="84" font-size="11" text-anchor="start" fill="#222">sample_id</text>
+<text x="790" y="102" font-size="11" text-anchor="start" fill="#222">kind (reason code)</text>
+<text x="790" y="120" font-size="11" text-anchor="start" fill="#222">detail</text>
+<text x="790" y="138" font-size="11" text-anchor="start" fill="#222">recorded_at</text>
+<text x="790" y="156" font-size="11" text-anchor="start" fill="#222">(append-only)</text>
+<rect x="400" y="230" width="240" height="162" rx="8" fill="#fff" stroke="#333"/>
+<rect x="400" y="230" width="240" height="26" rx="8" fill="#ffe5b4" stroke="#333"/>
+<text x="520" y="248" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">custody_events (append-only)</text>
+<text x="410" y="276" font-size="11" text-anchor="start" fill="#222">PK event_id</text>
+<text x="410" y="294" font-size="11" text-anchor="start" fill="#222">FK sample_id</text>
+<text x="410" y="312" font-size="11" text-anchor="start" fill="#222">seq  UNIQUE(sample_id, seq)</text>
+<text x="410" y="330" font-size="11" text-anchor="start" fill="#222">FK from_custodian_id (null at collection)</text>
+<text x="410" y="348" font-size="11" text-anchor="start" fill="#222">FK to_custodian_id</text>
+<text x="410" y="366" font-size="11" text-anchor="start" fill="#222">from_stage, to_stage</text>
+<text x="410" y="384" font-size="11" text-anchor="start" fill="#222">new_seal_id, recorded_at</text>
+<rect x="20" y="230" width="240" height="162" rx="8" fill="#fff" stroke="#333"/>
+<rect x="20" y="230" width="240" height="26" rx="8" fill="#ffe5b4" stroke="#333"/>
+<text x="140" y="248" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">transfer_requests</text>
+<text x="30" y="276" font-size="11" text-anchor="start" fill="#222">PK request_id</text>
+<text x="30" y="294" font-size="11" text-anchor="start" fill="#222">FK sample_id</text>
+<text x="30" y="312" font-size="11" text-anchor="start" fill="#222">FK from_/to_custodian_id</text>
+<text x="30" y="330" font-size="11" text-anchor="start" fill="#222">presented_seal_id, new_seal_id</text>
+<text x="30" y="348" font-size="11" text-anchor="start" fill="#222">status (PENDING, APPROVED, REJECTED)</text>
+<text x="30" y="366" font-size="11" text-anchor="start" fill="#222">FK decided_by, decided_at</text>
+<text x="30" y="384" font-size="11" text-anchor="start" fill="#222">decision_note</text>
+<line x1="400" y1="90" x2="260" y2="70" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="330.0" y="75.0" font-size="11" text-anchor="middle" fill="#444">holder</text>
+<line x1="520" y1="196" x2="520" y2="230" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="554.0" y="208.0" font-size="11" text-anchor="middle" fill="#444">1 : many</text>
+<line x1="200" y1="230" x2="400" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="300.0" y="185.0" font-size="11" text-anchor="middle" fill="#444">sample</text>
+<line x1="640" y1="100" x2="780" y2="100" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="710.0" y="95.0" font-size="11" text-anchor="middle" fill="#444">logged against</text></svg>

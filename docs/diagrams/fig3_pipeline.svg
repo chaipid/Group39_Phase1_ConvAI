@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="420" viewBox="0 0 1060 420" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Figure 3: user-to-response pipeline"><defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><rect x="20" y="40" width="185" height="100" rx="8" fill="#cfe2ff" stroke="#333"/>
+<text x="112.5" y="70.0" text-anchor="middle" font-size="12" font-weight="bold">1  Sanitise</text>
+<text x="112.5" y="86.0" text-anchor="middle" font-size="12" font-weight="normal">length &lt;= 500</text>
+<text x="112.5" y="102.0" text-anchor="middle" font-size="12" font-weight="normal">strip control chars</text>
+<text x="112.5" y="118.0" text-anchor="middle" font-size="12" font-weight="normal">reject empty</text>
+<line x1="205" y1="90" x2="225" y2="90" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="225" y="40" width="185" height="100" rx="8" fill="#cfe2ff" stroke="#333"/>
+<text x="317.5" y="70.0" text-anchor="middle" font-size="12" font-weight="bold">2  Extract entities</text>
+<text x="317.5" y="86.0" text-anchor="middle" font-size="12" font-weight="normal">IDs by regex</text>
+<text x="317.5" y="102.0" text-anchor="middle" font-size="12" font-weight="normal">custodian gazetteer</text>
+<text x="317.5" y="118.0" text-anchor="middle" font-size="12" font-weight="normal">from/to/actor cues</text>
+<line x1="410" y1="90" x2="430" y2="90" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="430" y="40" width="185" height="100" rx="8" fill="#cfe2ff" stroke="#333"/>
+<text x="522.5" y="78.0" text-anchor="middle" font-size="12" font-weight="bold">3  Mask entities</text>
+<text x="522.5" y="94.0" text-anchor="middle" font-size="12" font-weight="normal">SAMPLEID, SEALID,</text>
+<text x="522.5" y="110.0" text-anchor="middle" font-size="12" font-weight="normal">PERSON, REQNO</text>
+<line x1="615" y1="90" x2="635" y2="90" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="635" y="40" width="185" height="100" rx="8" fill="#cfe2ff" stroke="#333"/>
+<text x="727.5" y="70.0" text-anchor="middle" font-size="12" font-weight="bold">4  Intent</text>
+<text x="727.5" y="86.0" text-anchor="middle" font-size="12" font-weight="normal">LLM labels intent</text>
+<text x="727.5" y="102.0" text-anchor="middle" font-size="12" font-weight="normal">(llm_only); classifier</text>
+<text x="727.5" y="118.0" text-anchor="middle" font-size="12" font-weight="normal">is not consulted</text>
+<line x1="820" y1="90" x2="840" y2="90" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="840" y="40" width="185" height="100" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="932.5" y="70.0" text-anchor="middle" font-size="12" font-weight="bold">5  Route</text>
+<text x="932.5" y="86.0" text-anchor="middle" font-size="12" font-weight="normal">pending question?</text>
+<text x="932.5" y="102.0" text-anchor="middle" font-size="12" font-weight="normal">slot answer?</text>
+<text x="932.5" y="118.0" text-anchor="middle" font-size="12" font-weight="normal">new task?</text>
+<line x1="932" y1="140" x2="932" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="840" y="210" width="185" height="100" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="932.5" y="240.0" text-anchor="middle" font-size="12" font-weight="bold">6  Fill slots</text>
+<text x="932.5" y="256.0" text-anchor="middle" font-size="12" font-weight="normal">carry-over, pronouns</text>
+<text x="932.5" y="272.0" text-anchor="middle" font-size="12" font-weight="normal">ask only for missing</text>
+<text x="932.5" y="288.0" text-anchor="middle" font-size="12" font-weight="normal">clarify ambiguity</text>
+<line x1="840" y1="260" x2="820" y2="260" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="635" y="210" width="185" height="100" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="727.5" y="248.0" text-anchor="middle" font-size="12" font-weight="bold">7  Confirm</text>
+<text x="727.5" y="264.0" text-anchor="middle" font-size="12" font-weight="normal">state-changing tasks</text>
+<text x="727.5" y="280.0" text-anchor="middle" font-size="12" font-weight="normal">yes / no</text>
+<line x1="635" y1="260" x2="615" y2="260" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="430" y="210" width="185" height="100" rx="8" fill="#ffe5b4" stroke="#333"/>
+<text x="522.5" y="248.0" text-anchor="middle" font-size="12" font-weight="bold">8  Tool call</text>
+<text x="522.5" y="264.0" text-anchor="middle" font-size="12" font-weight="normal">validate, transaction,</text>
+<text x="522.5" y="280.0" text-anchor="middle" font-size="12" font-weight="normal">rules, audit trail</text>
+<line x1="430" y1="260" x2="410" y2="260" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="225" y="210" width="185" height="100" rx="8" fill="#d1e7dd" stroke="#333"/>
+<text x="317.5" y="248.0" text-anchor="middle" font-size="12" font-weight="bold">9  Render</text>
+<text x="317.5" y="264.0" text-anchor="middle" font-size="12" font-weight="normal">text from</text>
+<text x="317.5" y="280.0" text-anchor="middle" font-size="12" font-weight="normal">ToolResult.status</text>
+<text x="30" y="395" font-size="11" text-anchor="start" fill="#222">Every turn is logged (intent, confidence, tool status, reason code). The database is the single source of truth: a reply may only claim what a ToolResult says happened.</text></svg>
