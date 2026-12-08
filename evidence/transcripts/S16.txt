@@ -1,0 +1,8 @@
+# S16: A reply says how it was understood, and an off-topic aside does not silently change the open task
+
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> what is the weather today
+bot> That is outside what I can help with; I only handle sample custody. Say 'help' for the list.
+you> Anna Rossi
+bot> Noted: current custodian Anna Rossi. What seal ID is on the container right now (format SL-12345)?

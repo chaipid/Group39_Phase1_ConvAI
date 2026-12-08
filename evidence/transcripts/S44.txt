@@ -1,0 +1,13 @@
+# S44: After 'no' at a confirmation, a corrected detail reopens the draft, as the cancel message invites
+
+you> transfer AS-2026-0001 from Anna Rossi to Ben Okafor seal SL-10099
+bot> Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10099. Reply 'yes' to submit it or 'no' to cancel.
+you> no
+bot> Cancelled. Nothing was changed. Tell me the corrected details if you want to retry.
+you> Seal id is SL-10001
+bot> Reopened your cancelled request with the correction. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0001 recorded: it is now held by Ben Okafor (TRANSIT).
+       Receiver notification [SIMULATED]: Notification to Ben Okafor was simulated; no message was actually sent.
+you> Seal id is SL-12345
+bot> Which sample ID is this about (format AS-2026-0000)? (Say 'it' for AS-2026-0001.) Or say 'list all samples' to see what is on record.

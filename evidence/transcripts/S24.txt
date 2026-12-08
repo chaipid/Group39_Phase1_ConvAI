@@ -1,0 +1,6 @@
+# S24: 'Her' with nobody named yet: asks who is meant, then continues the original question
+
+you> status of the sample held by her
+bot> I do not know yet who you mean by 'her/him'. Which custodian (full name)?
+you> Anna Rossi
+bot> Anna Rossi holds only AS-2026-0001, so I used that. Noted: sample AS-2026-0001. AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).

@@ -1,0 +1,10 @@
+# S17: Registering asks for a NEW sample ID and never offers an existing one
+
+you> who has AS-2026-0001?
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> register
+bot> What sample ID should the new sample have (format AS-2026-0000)?
+you> it
+bot> What sample ID should the new sample have (format AS-2026-0000)?
+you> AS-2026-0010
+bot> Noted: sample AS-2026-0010. Which collection site code (format KD-07)?

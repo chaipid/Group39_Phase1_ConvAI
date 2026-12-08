@@ -1,0 +1,5 @@
+# N4: Unknown sample: no false success, no details collected
+
+you> transfer AS-2026-9999 to Ben Okafor
+bot> [FAILED] No sample AS-2026-9999 is registered.
+     Which sample ID is this about (format AS-2026-0000)? (Say 'it' for AS-2026-9999.) Or say 'list all samples' to see what is on record.

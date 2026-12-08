@@ -1,0 +1,21 @@
+# S19: A meaningless fragment is not guessed into a task
+
+you> A S
+bot> I did not understand that. Could you rephrase it, mentioning a sample ID if you have one?
+you> As
+bot> I did not understand that. Could you rephrase it, mentioning a sample ID if you have one?
+     I coordinate chain of custody for archaeological field samples. I can:
+       - register a sample:   register AS-2026-0010 at site KD-07, collected by <name>, seal SL-10010
+       - transfer custody:    transfer AS-2026-0001 from <name> to <name>, seal SL-12345
+       - check a sample:      who has AS-2026-0001?
+       - show its history:    custody history of AS-2026-0001
+       - list samples:        list all samples / what does <name> hold?
+       - supervisors:         list pending approvals / approve request 1 as <name>
+     Handy words:
+       - yes / no            answer a confirmation (nothing is saved until you say yes)
+       - cancel              drop what we are doing (also: never mind, start over)
+       - it                  refers to the last sample we talked about
+       - help                show this list;  quit  leaves the program
+     Not sure how? Ask, for example: how do I register a sample / how do I hand a sample over.
+     You can give details in any order or over several messages; I ask for whatever is missing, one question at a time.
+     Custody must move in order FIELD -> TRANSIT -> LAB -> STORAGE, and the current custodian and seal you give must match the record. History is append-only; I cannot edit or delete it.

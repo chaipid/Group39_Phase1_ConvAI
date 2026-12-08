@@ -1,0 +1,23 @@
+# S39: 'How many X holds' is answered with the list; a choice can be changed with 'first one?' or "Her's first one"
+
+you> transfer AS-2026-0003 from Ben Okafor to Priya Nair seal SL-10003
+bot> Please confirm: transfer AS-2026-0003 from Ben Okafor (C-003) to Priya Nair (C-004), presenting seal SL-10003. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0003 recorded: it is now held by Priya Nair (LAB).
+       Receiver notification [SIMULATED]: Notification to Priya Nair was simulated; no message was actually sent.
+you> How many Priya Nair holds
+bot> 2 sample(s) held by Priya Nair:
+       AS-2026-0003 (site KD-07): Priya Nair, LAB, ACTIVE
+       AS-2026-0004 (site KD-12): Priya Nair, LAB, ACTIVE
+you> last one
+bot> Selected AS-2026-0004. AS-2026-0004 (site KD-12): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).
+you> first one?
+bot> Selected AS-2026-0003. AS-2026-0003 (site KD-07): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).
+you> Her's first one
+bot> Selected AS-2026-0003. AS-2026-0003 (site KD-07): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).
+you> status of the sample Priya Nair holds
+bot> Priya Nair holds 2 samples: AS-2026-0003, AS-2026-0004. Which one do you mean?
+you> the second one
+bot> Noted: sample AS-2026-0004. AS-2026-0004 (site KD-12): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).
+you> first one
+bot> Selected AS-2026-0003. AS-2026-0003 (site KD-07): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).

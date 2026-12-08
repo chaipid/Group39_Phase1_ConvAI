@@ -1,0 +1,4 @@
+# N1: Empty input is handled without crashing
+
+you>      
+bot> I could not read that message: Message is empty.

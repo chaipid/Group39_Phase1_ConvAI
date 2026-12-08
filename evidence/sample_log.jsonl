@@ -1,0 +1,105 @@
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 1, "intent": "register_sample", "confidence": 1.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 1, "intent": "register_sample"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 2, "intent": "get_history", "confidence": 0.51, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "FAILED", "code": "NOT_FOUND"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 2, "intent": "register_sample"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 3, "intent": "transfer_custody", "confidence": 0.982, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 3, "intent": "register_sample"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 4, "intent": "transfer_custody", "confidence": 0.97, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "check_seal_available", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 4, "intent": "register_sample"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 5, "intent": "get_status", "confidence": 0.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "register_sample", "status": "SUCCESS", "code": "REGISTERED", "sample_id": "AS-2026-0010"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 5, "intent": "register_sample", "status": "SUCCESS", "code": "REGISTERED"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 6, "intent": "get_status", "confidence": 1.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0010"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 6, "intent": "get_status", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 7, "intent": "get_status", "confidence": 0.999, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0001"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 7, "intent": "get_status", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 8, "intent": "transfer_custody", "confidence": 1.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0001"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 8, "intent": "transfer_custody"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 9, "intent": "get_status", "confidence": 0.983, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 9, "intent": "transfer_custody"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 10, "intent": "modify_history", "confidence": 0.475, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 10, "intent": "transfer_custody"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 11, "intent": "get_status", "confidence": 0.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "transfer_custody", "status": "SUCCESS", "code": "TRANSFERRED", "sample_id": "AS-2026-0001"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 11, "intent": "transfer_custody", "status": "SUCCESS", "code": "TRANSFERRED"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 12, "intent": "get_history", "confidence": 0.999, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_history", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0001"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 12, "intent": "get_history", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 13, "intent": "transfer_custody", "confidence": 0.999, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0003"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 13, "intent": "transfer_custody"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 14, "intent": "get_status", "confidence": 0.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "transfer_custody", "status": "FAILED", "code": "CUSTODIAN_MISMATCH", "sample_id": "AS-2026-0003"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 14, "intent": "transfer_custody", "status": "FAILED", "code": "CUSTODIAN_MISMATCH"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 15, "intent": "get_status", "confidence": 0.999, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0003"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 15, "intent": "get_status", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 16, "intent": "transfer_custody", "confidence": 1.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0003"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 16, "intent": "transfer_custody"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 17, "intent": "get_status", "confidence": 0.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "transfer_custody", "status": "FAILED", "code": "SEAL_MISMATCH", "sample_id": "AS-2026-0003"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 17, "intent": "transfer_custody", "status": "FAILED", "code": "SEAL_MISMATCH"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 18, "intent": "transfer_custody", "confidence": 1.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0003"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 18, "intent": "transfer_custody"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 19, "intent": "get_status", "confidence": 0.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "transfer_custody", "status": "SUCCESS", "code": "TRANSFERRED", "sample_id": "AS-2026-0003"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 19, "intent": "transfer_custody", "status": "SUCCESS", "code": "TRANSFERRED"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 20, "intent": "transfer_custody", "confidence": 1.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0004"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 20, "intent": "transfer_custody"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 21, "intent": "get_status", "confidence": 0.0, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "transfer_custody", "status": "PENDING_APPROVAL", "code": "APPROVAL_REQUIRED", "sample_id": "AS-2026-0004", "request_id": 1}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 21, "intent": "transfer_custody", "status": "PENDING_APPROVAL", "code": "APPROVAL_REQUIRED"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "WARNING", "event": "llm fallback failed", "source": "llm", "detail": "URLError"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 22, "intent": "get_status", "confidence": 0.999, "source": "nb"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "get_status", "status": "SUCCESS", "code": "OK", "sample_id": "AS-2026-0004"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 22, "intent": "get_status", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 23, "intent": "approve_request", "confidence": 0.95, "source": "rule"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "approve_request", "status": "FAILED", "code": "NOT_AUTHORIZED", "request_id": 1}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 23, "intent": "approve_request", "status": "FAILED", "code": "NOT_AUTHORIZED"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "custodian_directory", "status": "SUCCESS", "code": "OK"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "nlu", "session_id": "4e3c1610", "turn": 24, "intent": "approve_request", "confidence": 0.95, "source": "rule"}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "tool call", "action": "approve_request", "status": "SUCCESS", "code": "TRANSFERRED", "sample_id": "AS-2026-0004", "request_id": 1}
+{"ts": "2026-12-06T19:08:10+0530", "level": "INFO", "event": "reply", "session_id": "4e3c1610", "turn": 24, "intent": "approve_request", "status": "SUCCESS", "code": "TRANSFERRED"}

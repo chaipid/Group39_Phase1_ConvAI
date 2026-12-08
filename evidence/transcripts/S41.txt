@@ -1,0 +1,12 @@
+# S41: Registering with a seal that another sample already has is refused at once, with the other details kept
+
+you> register AS-2026-0088 at site KD-88 collected by Anna Rossi seal SL-10001
+bot> That seal ID is already assigned to another sample, and every container has its own seal, so it cannot be used again. Please give the seal that is on this container. What seal ID is on the container right now (format SL-12345)?
+you> SL-12345
+bot> Got the seal ID. Please confirm: register AS-2026-0088 at site KD-88, collected by Anna Rossi (C-001), seal SL-12345. Reply 'yes' to register it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] AS-2026-0088 registered at site KD-88; Anna Rossi holds it in FIELD.
+you> register AS-2026-0089 at site KD-88 collected by Anna Rossi
+bot> What seal ID is on the container right now (format SL-12345)?
+you> SL-12345
+bot> Got the seal ID. That seal ID is already assigned to another sample, and every container has its own seal, so it cannot be used again. Please give the seal that is on this container. What seal ID is on the container right now (format SL-12345)?

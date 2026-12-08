@@ -1,0 +1,16 @@
+# S37: After a list of samples, 'pick first' / 'the last one' selects from it, and 'it' then means that sample
+
+you> list all samples
+bot> 4 sample(s) on record:
+       AS-2026-0001 (site KD-07): Anna Rossi, FIELD, ACTIVE
+       AS-2026-0002 (site KD-09): Ravi Menon, FIELD, ACTIVE
+       AS-2026-0003 (site KD-07): Ben Okafor, TRANSIT, ACTIVE
+       AS-2026-0004 (site KD-12): Priya Nair, LAB, ACTIVE
+you> pick first
+bot> Selected AS-2026-0001. AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> pick the last one
+bot> Selected AS-2026-0004. AS-2026-0004 (site KD-12): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).
+you> transfer it
+bot> Who is the current custodian handing the sample over?
+you> Priya Nair
+bot> Noted: current custodian Priya Nair. Who is receiving the sample?

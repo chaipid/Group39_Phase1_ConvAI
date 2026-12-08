@@ -1,0 +1,12 @@
+# S34: Asking whether a sample has a seal is a status question, not the start of a transfer
+
+you> who has AS-2026-0001
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> is seal on it?
+bot> Yes. I can only tell what the record says, not what is physically on the container. AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> does AS-2026-0002 have a seal
+bot> Yes. I can only tell what the record says, not what is physically on the container. AS-2026-0002 (site KD-09): held by Ravi Menon (C-002), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> who has it?
+bot> AS-2026-0002 (site KD-09): held by Ravi Menon (C-002), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?

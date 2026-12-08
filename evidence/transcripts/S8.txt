@@ -1,0 +1,7 @@
+# S8: Ambiguous request about a sample asks what the user wants to do
+
+you> regarding AS-2026-0002
+bot> I am not sure what you want to do with AS-2026-0002. Do you want to check its status, view its history, or transfer custody?
+you> show its history
+bot> Custody history of AS-2026-0002:
+       1. collected, held by Ravi Menon (FIELD) at 2026-01-15T09:00:00+00:00

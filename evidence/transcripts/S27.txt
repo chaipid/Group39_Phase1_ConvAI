@@ -1,0 +1,6 @@
+# S27: Sender and receiver the same person: caught before the confirmation, other details kept
+
+you> transfer AS-2026-0001 from Anna Rossi to Anna Rossi seal SL-10001
+bot> The current custodian and the receiver are the same person (Anna Rossi). Who is receiving the sample?
+you> Ben Okafor
+bot> Noted: receiver Ben Okafor. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.

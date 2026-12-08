@@ -1,0 +1,10 @@
+# S29: A detail given out of order is kept and acknowledged; it is not asked for again
+
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> SL-10001
+bot> Got the seal ID. Who is the current custodian handing the sample over?
+you> Anna Rossi
+bot> Noted: current custodian Anna Rossi. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> no
+bot> Cancelled. Nothing was changed. Tell me the corrected details if you want to retry.

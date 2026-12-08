@@ -1,0 +1,10 @@
+# N6: Cancel mid-flow discards the draft; later 'yes' cannot resurrect it
+
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> cancel
+bot> Cancelled. Nothing was changed.
+you> yes
+bot> I am not waiting for a yes or no answer right now. With AS-2026-0001 you can say 'status of it', 'history of it' or 'transfer it'; or say 'list all samples', or 'help' for everything I can do.
+you> who has AS-2026-0001
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).

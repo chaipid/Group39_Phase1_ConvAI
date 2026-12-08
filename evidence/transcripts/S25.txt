@@ -1,0 +1,11 @@
+# S25: A correction at the confirmation step amends the summary instead of cancelling or re-asking everything
+
+you> transfer AS-2026-0001 from Anna Rossi to Ben Okafor seal SL-10099
+bot> Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10099. Reply 'yes' to submit it or 'no' to cancel.
+you> no, the seal is SL-10001
+bot> Updated. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> maybe
+bot> I am still waiting for a 'yes' or 'no'. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0001 recorded: it is now held by Ben Okafor (TRANSIT).
+       Receiver notification [SIMULATED]: Notification to Ben Okafor was simulated; no message was actually sent.

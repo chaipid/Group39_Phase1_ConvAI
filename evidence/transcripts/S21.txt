@@ -1,0 +1,28 @@
+# S21: How-to questions are explained and never disturb the open task
+
+you> how to regigister new one
+bot> To register a new sample, say for example:
+       register AS-2026-0010 at site KD-07, collected by Ravi Menon, seal SL-10010
+     or just say 'register' and I will ask for the sample ID, site code, collector and seal, one at a time. I show a summary first; nothing is saved until you say yes.
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> how to register a sample
+bot> To register a new sample, say for example:
+       register AS-2026-0010 at site KD-07, collected by Ravi Menon, seal SL-10010
+     or just say 'register' and I will ask for the sample ID, site code, collector and seal, one at a time. I show a summary first; nothing is saved until you say yes.
+     (We are still in the middle of a task. Who is the current custodian handing the sample over? Or say 'cancel' to start over.)
+you> Anna Rossi
+bot> Noted: current custodian Anna Rossi. What seal ID is on the container right now (format SL-12345)?
+you> how do I hand over a sample
+bot> To hand a sample over, say for example:
+       transfer AS-2026-0001 from Anna Rossi to Ben Okafor, seal SL-10001
+     You must name the current custodian and read the seal on the container; both must match the record. Custody moves in order FIELD -> TRANSIT -> LAB -> STORAGE, and entering STORAGE needs a supervisor's approval.
+     (We are still in the middle of a task. What seal ID is on the container right now (format SL-12345)? Or say 'cancel' to start over.)
+you> cancel
+bot> Cancelled. Nothing was changed.
+you> how many samples are there
+bot> 4 sample(s) on record:
+       AS-2026-0001 (site KD-07): Anna Rossi, FIELD, ACTIVE
+       AS-2026-0002 (site KD-09): Ravi Menon, FIELD, ACTIVE
+       AS-2026-0003 (site KD-07): Ben Okafor, TRANSIT, ACTIVE
+       AS-2026-0004 (site KD-12): Priya Nair, LAB, ACTIVE

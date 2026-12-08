@@ -1,0 +1,11 @@
+# UC3: Reject a transfer when the named current custodian does not match the record
+
+you> transfer AS-2026-0003 from Anna Rossi to Priya Nair with seal SL-10003
+bot> Please confirm: transfer AS-2026-0003 from Anna Rossi (C-001) to Priya Nair (C-004), presenting seal SL-10003. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [FAILED] The named custodian does not match the current custodian on record for AS-2026-0003.
+       No change was made to custody.
+       This attempt was recorded in the incident log.
+       Check who holds it with 'who has <sample ID>' and have that person hand it over.
+you> who has AS-2026-0003
+bot> AS-2026-0003 (site KD-07): held by Ben Okafor (C-003), stage TRANSIT, status ACTIVE, 2 custody event(s). A seal is on record (not shown).

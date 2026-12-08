@@ -1,0 +1,4 @@
+# N8: Out-of-scope request gets a polite redirect
+
+you> what is the weather today
+bot> That is outside what I can help with; I only handle sample custody. Say 'help' for the list.

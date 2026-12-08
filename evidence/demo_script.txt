@@ -1,0 +1,30 @@
+# Replay: python run.py --db demo.db --seed --script evidence/demo_script.txt
+# UC1: Register a new field sample (slot filling across turns, confirmation)
+I collected a new sample at site KD-12
+AS-2026-0010
+Ravi Menon
+SL-10010
+yes
+who has it?
+# UC2: Valid handover FIELD -> TRANSIT using details spread over turns and 'it'
+who has AS-2026-0001?
+Hand it over to Ben Okafor
+Anna Rossi is the current custodian
+the seal reads SL-10001
+yes
+show its history
+# UC3: Reject a transfer when the named current custodian does not match the record
+transfer AS-2026-0003 from Anna Rossi to Priya Nair with seal SL-10003
+yes
+who has AS-2026-0003
+# UC4: Reject a transfer on seal mismatch, then recover with the correct seal
+transfer AS-2026-0003 from Ben Okafor to Priya Nair, seal SL-10099
+yes
+transfer AS-2026-0003 from Ben Okafor to Priya Nair, seal SL-10003
+yes
+# UC5: Controlled hand-in to STORAGE needs supervisor approval (PENDING_APPROVAL)
+transfer AS-2026-0004 from Priya Nair to Priya Shah seal SL-10004
+yes
+who has AS-2026-0004
+approve request 1 as Ben Okafor
+approve request 1 as Meera Rao

@@ -1,0 +1,10 @@
+# S22: A bare name or number that does not fit the open question is not taken as a new task
+
+you> register
+bot> What sample ID should the new sample have (format AS-2026-0000)?
+you> Anna Rossi
+bot> 'Anna Rossi' is not a sample ID. What sample ID should the new sample have (format AS-2026-0000)?
+you> Anna
+bot> 'Anna' is not a sample ID. What sample ID should the new sample have (format AS-2026-0000)?
+you> AS-2026-0010
+bot> Noted: sample AS-2026-0010. Which collection site code (format KD-07)?

@@ -1,0 +1,18 @@
+# S23: Context across turns: a person and a sample named earlier are used later without being repeated
+
+you> what Anna Rossi holds
+bot> 1 sample(s) held by Anna Rossi:
+       AS-2026-0001 (site KD-07): Anna Rossi, FIELD, ACTIVE
+you> Status of sample held by her
+bot> Anna Rossi holds only AS-2026-0001, so I used that. AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> now transfer it to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> Anna Rossi
+bot> Noted: current custodian Anna Rossi. What seal ID is on the container right now (format SL-12345)?
+you> SL-10001
+bot> Got the seal ID. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0001 recorded: it is now held by Ben Okafor (TRANSIT).
+       Receiver notification [SIMULATED]: Notification to Ben Okafor was simulated; no message was actually sent.
+you> who has it?
+bot> AS-2026-0001 (site KD-07): held by Ben Okafor (C-003), stage TRANSIT, status ACTIVE, 2 custody event(s). A seal is on record (not shown).

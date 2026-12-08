@@ -1,0 +1,17 @@
+# UC2: Valid handover FIELD -> TRANSIT using details spread over turns and 'it'
+
+you> who has AS-2026-0001?
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> Hand it over to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> Anna Rossi is the current custodian
+bot> Noted: current custodian Anna Rossi. What seal ID is on the container right now (format SL-12345)?
+you> the seal reads SL-10001
+bot> Got the seal ID. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0001 recorded: it is now held by Ben Okafor (TRANSIT).
+       Receiver notification [SIMULATED]: Notification to Ben Okafor was simulated; no message was actually sent.
+you> show its history
+bot> Custody history of AS-2026-0001:
+       1. collected, held by Anna Rossi (FIELD) at 2026-01-15T09:00:00+00:00
+       2. Anna Rossi -> Ben Okafor (FIELD -> TRANSIT) at 2026-12-06T13:38:09+00:00

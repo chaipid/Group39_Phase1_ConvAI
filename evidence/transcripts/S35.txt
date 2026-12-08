@@ -1,0 +1,10 @@
+# S35: 'transfer it' uses the sample just discussed without a yes/no guess; a repeated sample ID at a name question is explained
+
+you> who has AS-2026-0001
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> transfer it
+bot> Who is the current custodian handing the sample over?
+you> AS-2026-0001
+bot> AS-2026-0001 is the sample I already have; I need a person's name here. Who is the current custodian handing the sample over?
+you> Anna Rossi
+bot> Noted: current custodian Anna Rossi. Who is receiving the sample?

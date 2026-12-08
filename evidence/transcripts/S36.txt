@@ -1,0 +1,19 @@
+# S36: Choosing between listed samples by position, and a clear two-word request is not second-guessed
+
+you> transfer AS-2026-0003 from Ben Okafor to Priya Nair seal SL-10003
+bot> Please confirm: transfer AS-2026-0003 from Ben Okafor (C-003) to Priya Nair (C-004), presenting seal SL-10003. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0003 recorded: it is now held by Priya Nair (LAB).
+       Receiver notification [SIMULATED]: Notification to Priya Nair was simulated; no message was actually sent.
+you> status of the sample Priya Nair holds
+bot> Priya Nair holds 2 samples: AS-2026-0003, AS-2026-0004. Which one do you mean?
+you> First sample in the list
+bot> Noted: sample AS-2026-0003. AS-2026-0003 (site KD-07): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).
+you> status of the sample Priya Nair holds
+bot> Priya Nair holds 2 samples: AS-2026-0003, AS-2026-0004. Which one do you mean?
+you> the second one
+bot> Noted: sample AS-2026-0004. AS-2026-0004 (site KD-12): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).
+you> Current status
+bot> Which sample ID is this about (format AS-2026-0000)? (Say 'it' for AS-2026-0004.) Or say 'list all samples' to see what is on record.
+you> AS-2026-0001
+bot> Noted: sample AS-2026-0001. AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).

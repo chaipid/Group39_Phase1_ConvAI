@@ -1,0 +1,14 @@
+# UC1: Register a new field sample (slot filling across turns, confirmation)
+
+you> I collected a new sample at site KD-12
+bot> What sample ID should the new sample have (format AS-2026-0000)?
+you> AS-2026-0010
+bot> Noted: sample AS-2026-0010. Who collected the sample?
+you> Ravi Menon
+bot> Noted: collector Ravi Menon. What seal ID is on the container right now (format SL-12345)?
+you> SL-10010
+bot> Got the seal ID. Please confirm: register AS-2026-0010 at site KD-12, collected by Ravi Menon (C-002), seal SL-10010. Reply 'yes' to register it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] AS-2026-0010 registered at site KD-12; Ravi Menon holds it in FIELD.
+you> who has it?
+bot> AS-2026-0010 (site KD-12): held by Ravi Menon (C-002), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).

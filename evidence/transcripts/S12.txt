@@ -1,0 +1,11 @@
+# S12: One-word view requests are understood, not mistaken for edit requests
+
+you> history
+bot> Which sample ID is this about (format AS-2026-0000)? Or say 'list all samples' to see what is on record.
+you> AS-2026-0002
+bot> Noted: sample AS-2026-0002. Custody history of AS-2026-0002:
+       1. collected, held by Ravi Menon (FIELD) at 2026-01-15T09:00:00+00:00
+you> custody history
+bot> Which sample ID is this about (format AS-2026-0000)? (Say 'it' for AS-2026-0002.) Or say 'list all samples' to see what is on record.
+you> edit the history
+bot> I cannot edit or delete custody history, seals or incident records; they are append-only so the audit trail stays trustworthy. If a record is wrong, a supervisor must handle the correction outside this assistant.

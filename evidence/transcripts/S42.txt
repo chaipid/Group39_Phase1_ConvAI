@@ -1,0 +1,25 @@
+# S42: Seal questions are refused clearly; a transfer can start from 'what Anna has'; a sample is chosen by its number
+
+you> who has AS-2026-0001
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> It's seal?
+bot> For security I never show seal IDs. The seal on record is only used to verify a handover: you read the seal on the container and I check it against the record.
+you> Seal id of sample AS-2026-0001
+bot> For security I never show seal IDs. The seal on record is only used to verify a handover: you read the seal on the container and I check it against the record.
+you> Does ben hold with seal SL-10003
+bot> I only check a seal as part of a handover, so that nobody can use me to test guesses. To verify a seal, start a transfer and give the seal you read on the container.
+you> transfer what anna has with SL-10001
+bot> Anna Rossi holds only AS-2026-0001, so I used that. The current custodian and the receiver are the same person (Anna Rossi). Who is receiving the sample?
+you> Ben Okafor
+bot> Noted: receiver Ben Okafor. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0001 recorded: it is now held by Ben Okafor (TRANSIT).
+       Receiver notification [SIMULATED]: Notification to Ben Okafor was simulated; no message was actually sent.
+you> Whatever Ben holds
+bot> 2 sample(s) held by Ben Okafor:
+       AS-2026-0001 (site KD-07): Ben Okafor, TRANSIT, ACTIVE
+       AS-2026-0003 (site KD-07): Ben Okafor, TRANSIT, ACTIVE
+you> ending number 003
+bot> Selected AS-2026-0003. AS-2026-0003 (site KD-07): held by Ben Okafor (C-003), stage TRANSIT, status ACTIVE, 2 custody event(s). A seal is on record (not shown).
+you> 0001
+bot> Selected AS-2026-0001. AS-2026-0001 (site KD-07): held by Ben Okafor (C-003), stage TRANSIT, status ACTIVE, 2 custody event(s). A seal is on record (not shown).

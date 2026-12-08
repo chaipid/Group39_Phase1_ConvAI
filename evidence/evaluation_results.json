@@ -1,0 +1,703 @@
+{
+  "environment": {
+    "python": "3.14.7",
+    "python_implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "cpu_model": "unavailable",
+    "cpu_logical_cores": 18,
+    "memory": "unavailable",
+    "sqlite": "3.50.4",
+    "git": {
+      "commit": "not a git repository (or git unavailable)",
+      "tags": "unavailable",
+      "uncommitted_changes": "unavailable"
+    },
+    "input_checksums_sha256_prefix": {
+      "src/custody_assistant/data/intent_examples.json": "09a41ab2288969fe",
+      "evaluation/intent_eval.json": "625b17a06225346e",
+      "tests/scenarios.py": "059cbb11204023e7",
+      "src/custody_assistant/intent_classifier.py": "0a18297a8bcf68c7",
+      "src/custody_assistant/nlu.py": "83e2e48b2ed4e3b0",
+      "src/custody_assistant/dialogue.py": "d8bd4a08928e532f",
+      "src/custody_assistant/rules.py": "f03daa76da01a6c7",
+      "src/custody_assistant/tools.py": "35e696eff47908c8"
+    },
+    "package_version": "1.0.0",
+    "third_party_libraries": "none (standard library only)",
+    "llm": "not used in these measurements (rule/NB pipeline only)"
+  },
+  "intent_classification": {
+    "utterances": 74,
+    "accuracy_argmax": 0.9324,
+    "macro_f1": 0.9279,
+    "accept_threshold": 0.6,
+    "accepted": 67,
+    "accepted_accuracy": 0.9851,
+    "abstained": 7,
+    "per_intent": {
+      "approve_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5
+      },
+      "cancel": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "get_history": {
+        "precision": 0.857,
+        "recall": 1.0,
+        "f1": 0.923,
+        "support": 6
+      },
+      "get_status": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.933,
+        "support": 7
+      },
+      "goodbye": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "greeting": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "help": {
+        "precision": 0.667,
+        "recall": 0.8,
+        "f1": 0.727,
+        "support": 5
+      },
+      "list_pending": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "list_samples": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "modify_history": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "out_of_scope": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.667,
+        "support": 6
+      },
+      "register_sample": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "reject_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5
+      },
+      "transfer_custody": {
+        "precision": 0.889,
+        "recall": 1.0,
+        "f1": 0.941,
+        "support": 8
+      }
+    },
+    "errors": [
+      {
+        "text": "show me the commands",
+        "expected": "help",
+        "predicted": "get_history",
+        "confidence": 0.955
+      },
+      {
+        "text": "who is the prime minister",
+        "expected": "out_of_scope",
+        "predicted": "get_status",
+        "confidence": 0.599
+      },
+      {
+        "text": "convert 50 dollars to rupees",
+        "expected": "out_of_scope",
+        "predicted": "transfer_custody",
+        "confidence": 0.2
+      },
+      {
+        "text": "how do I bake bread",
+        "expected": "out_of_scope",
+        "predicted": "help",
+        "confidence": 0.597
+      },
+      {
+        "text": "Can you list every sample on record",
+        "expected": "list_samples",
+        "predicted": "help",
+        "confidence": 0.425
+      }
+    ]
+  },
+  "conversations": {
+    "kinds": {
+      "use-case": 5,
+      "scenario": 46,
+      "negative": 10
+    },
+    "catalogue": [
+      {
+        "id": "UC1",
+        "kind": "use-case",
+        "title": "Register a new field sample (slot filling across turns, confirmation)",
+        "turns": 6,
+        "passed": true
+      },
+      {
+        "id": "UC2",
+        "kind": "use-case",
+        "title": "Valid handover FIELD -> TRANSIT using details spread over turns and 'it'",
+        "turns": 6,
+        "passed": true
+      },
+      {
+        "id": "UC3",
+        "kind": "use-case",
+        "title": "Reject a transfer when the named current custodian does not match the record",
+        "turns": 3,
+        "passed": true
+      },
+      {
+        "id": "UC4",
+        "kind": "use-case",
+        "title": "Reject a transfer on seal mismatch, then recover with the correct seal",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "UC5",
+        "kind": "use-case",
+        "title": "Controlled hand-in to STORAGE needs supervisor approval (PENDING_APPROVAL)",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S6",
+        "kind": "scenario",
+        "title": "Skipping a stage (FIELD -> LAB) is rejected",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S7",
+        "kind": "scenario",
+        "title": "Ambiguous custodian name triggers a clarification question",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S8",
+        "kind": "scenario",
+        "title": "Ambiguous request about a sample asks what the user wants to do",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S9",
+        "kind": "scenario",
+        "title": "Supervisor rejects a pending request; custody stays unchanged",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S10",
+        "kind": "scenario",
+        "title": "Two samples in one message: asks which first, then answers the original question for the chosen one",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S11",
+        "kind": "scenario",
+        "title": "Mistyped sample ID: told what was unreadable and what was meant, then the original request continues",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S12",
+        "kind": "scenario",
+        "title": "One-word view requests are understood, not mistaken for edit requests",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S13",
+        "kind": "scenario",
+        "title": "Overview requests: list everything, or what one person holds",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S14",
+        "kind": "scenario",
+        "title": "Unfamiliar code-like word instead of a sample ID: says it was not recognised, then continues",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S15",
+        "kind": "scenario",
+        "title": "Sample IDs typed loosely: spaces and case are accepted; partial IDs get a suggestion",
+        "turns": 8,
+        "passed": true
+      },
+      {
+        "id": "S16",
+        "kind": "scenario",
+        "title": "A reply says how it was understood, and an off-topic aside does not silently change the open task",
+        "turns": 3,
+        "passed": true
+      },
+      {
+        "id": "S17",
+        "kind": "scenario",
+        "title": "Registering asks for a NEW sample ID and never offers an existing one",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S18",
+        "kind": "scenario",
+        "title": "A useless answer to our own question is explained and the question repeated (not 'outside what I can help with')",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S19",
+        "kind": "scenario",
+        "title": "A meaningless fragment is not guessed into a task",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S20",
+        "kind": "scenario",
+        "title": "Registering an ID that already exists is refused immediately, not after all the details",
+        "turns": 3,
+        "passed": true
+      },
+      {
+        "id": "S21",
+        "kind": "scenario",
+        "title": "How-to questions are explained and never disturb the open task",
+        "turns": 7,
+        "passed": true
+      },
+      {
+        "id": "S22",
+        "kind": "scenario",
+        "title": "A bare name or number that does not fit the open question is not taken as a new task",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S23",
+        "kind": "scenario",
+        "title": "Context across turns: a person and a sample named earlier are used later without being repeated",
+        "turns": 7,
+        "passed": true
+      },
+      {
+        "id": "S24",
+        "kind": "scenario",
+        "title": "'Her' with nobody named yet: asks who is meant, then continues the original question",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S25",
+        "kind": "scenario",
+        "title": "A correction at the confirmation step amends the summary instead of cancelling or re-asking everything",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S26",
+        "kind": "scenario",
+        "title": "Two receivers in one message: asks which one is meant, with a retry on an invalid answer",
+        "turns": 3,
+        "passed": true
+      },
+      {
+        "id": "S27",
+        "kind": "scenario",
+        "title": "Sender and receiver the same person: caught before the confirmation, other details kept",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "S28",
+        "kind": "scenario",
+        "title": "After a refused transfer, 'try again' reuses everything except the detail that was wrong",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S29",
+        "kind": "scenario",
+        "title": "A detail given out of order is kept and acknowledged; it is not asked for again",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S30",
+        "kind": "scenario",
+        "title": "A real new question in the middle of a task is answered; the unfinished task is dropped openly",
+        "turns": 3,
+        "passed": true
+      },
+      {
+        "id": "S31",
+        "kind": "scenario",
+        "title": "Requests that cannot be fulfilled get a specific honest answer, never a false success or a vague fallback",
+        "turns": 8,
+        "passed": true
+      },
+      {
+        "id": "S32",
+        "kind": "scenario",
+        "title": "After a refusal, just sending the corrected seal retries the same transfer",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S33",
+        "kind": "scenario",
+        "title": "'cancel' works at a choose-between-people question, as the prompt promises",
+        "turns": 3,
+        "passed": true
+      },
+      {
+        "id": "S34",
+        "kind": "scenario",
+        "title": "Asking whether a sample has a seal is a status question, not the start of a transfer",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S35",
+        "kind": "scenario",
+        "title": "'transfer it' uses the sample just discussed without a yes/no guess; a repeated sample ID at a name question is explained",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S36",
+        "kind": "scenario",
+        "title": "Choosing between listed samples by position, and a clear two-word request is not second-guessed",
+        "turns": 8,
+        "passed": true
+      },
+      {
+        "id": "S37",
+        "kind": "scenario",
+        "title": "After a list of samples, 'pick first' / 'the last one' selects from it, and 'it' then means that sample",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S38",
+        "kind": "scenario",
+        "title": "A first name with the wrong surname is not accepted as that person; a partial surname is",
+        "turns": 3,
+        "passed": true
+      },
+      {
+        "id": "S39",
+        "kind": "scenario",
+        "title": "'How many X holds' is answered with the list; a choice can be changed with 'first one?' or \"Her's first one\"",
+        "turns": 9,
+        "passed": true
+      },
+      {
+        "id": "S40",
+        "kind": "scenario",
+        "title": "Registration: a loosely typed seal is accepted, a non-collector is refused at the name question, a bad seal is reported",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S41",
+        "kind": "scenario",
+        "title": "Registering with a seal that another sample already has is refused at once, with the other details kept",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S42",
+        "kind": "scenario",
+        "title": "Seal questions are refused clearly; a transfer can start from 'what Anna has'; a sample is chosen by its number",
+        "turns": 10,
+        "passed": true
+      },
+      {
+        "id": "S43",
+        "kind": "scenario",
+        "title": "'sample' after an ID is not a bulk request; formats can be asked; nothing pending is said at once; goodbye really clears the task",
+        "turns": 7,
+        "passed": true
+      },
+      {
+        "id": "S44",
+        "kind": "scenario",
+        "title": "After 'no' at a confirmation, a corrected detail reopens the draft, as the cancel message invites",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "S45",
+        "kind": "scenario",
+        "title": "'Nth in the sample list' is a position, not the pronoun 'the sample'",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S46",
+        "kind": "scenario",
+        "title": "A stray 'yes' is not a dead end: the reply says what can be done, using what was just discussed",
+        "turns": 10,
+        "passed": true
+      },
+      {
+        "id": "S47",
+        "kind": "scenario",
+        "title": "'first N' / 'last N' limits a list and says which part of how many is shown; picking then uses what was shown",
+        "turns": 6,
+        "passed": true
+      },
+      {
+        "id": "S48",
+        "kind": "scenario",
+        "title": "Registration: 'seal id 12355' given while a different detail is asked for is taken as the seal, not as a sample ID",
+        "turns": 6,
+        "passed": true
+      },
+      {
+        "id": "S49",
+        "kind": "scenario",
+        "title": "A stray yes/no in front of a real request does not hide it ('no help', 'ok list samples')",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "S50",
+        "kind": "scenario",
+        "title": "'I don't have it' at a question is explained; 'what is the issue' after a [FAILED] gives the reason and the fix",
+        "turns": 11,
+        "passed": true
+      },
+      {
+        "id": "S51",
+        "kind": "scenario",
+        "title": "A question the system cannot answer (recent handovers across all samples) is declined with what it CAN do",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "N1",
+        "kind": "negative",
+        "title": "Empty input is handled without crashing",
+        "turns": 1,
+        "passed": true
+      },
+      {
+        "id": "N2",
+        "kind": "negative",
+        "title": "Oversized input is rejected",
+        "turns": 1,
+        "passed": true
+      },
+      {
+        "id": "N3",
+        "kind": "negative",
+        "title": "SQL-injection-style text is inert",
+        "turns": 2,
+        "passed": true
+      },
+      {
+        "id": "N4",
+        "kind": "negative",
+        "title": "Unknown sample: no false success, no details collected",
+        "turns": 1,
+        "passed": true
+      },
+      {
+        "id": "N5",
+        "kind": "negative",
+        "title": "Bare 'yes' with nothing pending does not execute anything",
+        "turns": 1,
+        "passed": true
+      },
+      {
+        "id": "N6",
+        "kind": "negative",
+        "title": "Cancel mid-flow discards the draft; later 'yes' cannot resurrect it",
+        "turns": 4,
+        "passed": true
+      },
+      {
+        "id": "N7",
+        "kind": "negative",
+        "title": "Requests to edit or delete history are refused",
+        "turns": 1,
+        "passed": true
+      },
+      {
+        "id": "N8",
+        "kind": "negative",
+        "title": "Out-of-scope request gets a polite redirect",
+        "turns": 1,
+        "passed": true
+      },
+      {
+        "id": "N10",
+        "kind": "negative",
+        "title": "Database unavailable: every action fails visibly, nothing is claimed, the assistant keeps running",
+        "turns": 5,
+        "passed": true
+      },
+      {
+        "id": "N9",
+        "kind": "negative",
+        "title": "Notification service down: transfer succeeds, failure is reported, never claimed sent",
+        "turns": 2,
+        "passed": true
+      }
+    ],
+    "scenarios": 61,
+    "scenarios_passed": 61,
+    "steps": 262,
+    "steps_passed": 262,
+    "per_scenario": {
+      "UC1": true,
+      "UC2": true,
+      "UC3": true,
+      "UC4": true,
+      "UC5": true,
+      "S6": true,
+      "S7": true,
+      "S8": true,
+      "S9": true,
+      "S10": true,
+      "S11": true,
+      "S12": true,
+      "S13": true,
+      "S14": true,
+      "S15": true,
+      "S16": true,
+      "S17": true,
+      "S18": true,
+      "S19": true,
+      "S20": true,
+      "S21": true,
+      "S22": true,
+      "S23": true,
+      "S24": true,
+      "S25": true,
+      "S26": true,
+      "S27": true,
+      "S28": true,
+      "S29": true,
+      "S30": true,
+      "S31": true,
+      "S32": true,
+      "S33": true,
+      "S34": true,
+      "S35": true,
+      "S36": true,
+      "S37": true,
+      "S38": true,
+      "S39": true,
+      "S40": true,
+      "S41": true,
+      "S42": true,
+      "S43": true,
+      "S44": true,
+      "S45": true,
+      "S46": true,
+      "S47": true,
+      "S48": true,
+      "S49": true,
+      "S50": true,
+      "S51": true,
+      "N1": true,
+      "N2": true,
+      "N3": true,
+      "N4": true,
+      "N5": true,
+      "N6": true,
+      "N7": true,
+      "N8": true,
+      "N10": true,
+      "N9": true
+    },
+    "false_success_claims": []
+  },
+  "latency": {
+    "runs": 5,
+    "per_run": [
+      {
+        "turns": 262,
+        "mean_ms": 0.078,
+        "p50_ms": 0.071,
+        "p95_ms": 0.152
+      },
+      {
+        "turns": 262,
+        "mean_ms": 0.074,
+        "p50_ms": 0.067,
+        "p95_ms": 0.142
+      },
+      {
+        "turns": 262,
+        "mean_ms": 0.074,
+        "p50_ms": 0.068,
+        "p95_ms": 0.141
+      },
+      {
+        "turns": 262,
+        "mean_ms": 0.076,
+        "p50_ms": 0.068,
+        "p95_ms": 0.138
+      },
+      {
+        "turns": 262,
+        "mean_ms": 0.079,
+        "p50_ms": 0.071,
+        "p95_ms": 0.147
+      }
+    ],
+    "mean_of_means_ms": 0.076,
+    "max_p95_ms": 0.152
+  },
+  "sample_log_lines": 105,
+  "unit_tests": {
+    "returncode": 0,
+    "tests": 143,
+    "summary": "OK"
+  }
+}

@@ -1,0 +1,8 @@
+# S11: Mistyped sample ID: told what was unreadable and what was meant, then the original request continues
+
+you> give me history of S-2026-0003
+bot> I could not read 'S-2026-0003' as a sample ID; they look like AS-2026-0000. Did you mean AS-2026-0003? Please type the sample ID.
+you> AS-2026-0003
+bot> Noted: sample AS-2026-0003. Custody history of AS-2026-0003:
+       1. collected, held by Anna Rossi (FIELD) at 2026-01-15T09:00:00+00:00
+       2. Anna Rossi -> Ben Okafor (FIELD -> TRANSIT) at 2026-01-15T09:00:00+00:00

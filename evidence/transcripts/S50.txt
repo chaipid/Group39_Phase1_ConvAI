@@ -1,0 +1,33 @@
+# S50: 'I don't have it' at a question is explained; 'what is the issue' after a [FAILED] gives the reason and the fix
+
+you> transfer AS-2026-0002
+bot> Who is the current custodian handing the sample over?
+you> Ravi Menon
+bot> Noted: current custodian Ravi Menon. Who is receiving the sample?
+you> Anna Rossi
+bot> Noted: receiver Anna Rossi. What seal ID is on the container right now (format SL-12345)?
+you> I don't have it
+bot> The seal ID on the container is how a handover is verified, so I cannot continue without it. Read it from the container; if the seal is missing, damaged or different, tell a supervisor. Say 'cancel' to stop.
+you> SL-10002
+bot> Got the seal ID. Please confirm: transfer AS-2026-0002 from Ravi Menon (C-002) to Anna Rossi (C-001), presenting seal SL-10002. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [FAILED] Custody must move in order: AS-2026-0002 is in FIELD, so the next holder must be a TRANSIT custodian, not FIELD.
+       No change was made to custody.
+       This attempt was recorded in the incident log.
+       Choose a receiver whose role fits the next stage (courier for TRANSIT, lab technician for LAB, archivist for STORAGE), then say 'try again'. Ask 'what is the issue' for details.
+       Who can receive AS-2026-0002 now (TRANSIT): Ben Okafor (C-003), Carla Gomez (C-007).
+you> what is the issue
+bot> The last attempt failed for this reason:
+       - Custody must move in order: AS-2026-0002 is in FIELD, so the next holder must be a TRANSIT custodian, not FIELD.
+     How to fix it: Custody moves one stage at a time: FIELD -> TRANSIT -> LAB -> STORAGE, and each stage is held by a matching role (FIELD: collector, TRANSIT: courier, LAB: lab technician, STORAGE: archivist). Choose a receiver whose role fits the next stage.
+     Nothing was changed. Say 'try again' with the corrected detail to retry the same transfer.
+     Who can receive AS-2026-0002 now (TRANSIT): Ben Okafor (C-003), Carla Gomez (C-007).
+you> try again
+bot> Retrying the last transfer with the same details; I need a new receiver. Who is receiving the sample?
+you> Ben Okafor
+bot> Noted: receiver Ben Okafor. Please confirm: transfer AS-2026-0002 from Ravi Menon (C-002) to Ben Okafor (C-003), presenting seal SL-10002. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0002 recorded: it is now held by Ben Okafor (TRANSIT).
+       Receiver notification [SIMULATED]: Notification to Ben Okafor was simulated; no message was actually sent.
+you> what is the issue
+bot> Which sample ID is this about (format AS-2026-0000)? (Say 'it' for AS-2026-0002.) Or say 'list all samples' to see what is on record.

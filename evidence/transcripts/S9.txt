@@ -1,0 +1,13 @@
+# S9: Supervisor rejects a pending request; custody stays unchanged
+
+you> transfer AS-2026-0004 from Priya Nair to Priya Shah seal SL-10004
+bot> Please confirm: transfer AS-2026-0004 from Priya Nair (C-004) to Priya Shah (C-005), presenting seal SL-10004. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [PENDING_APPROVAL] Request #1 created for AS-2026-0004 -> Priya Shah. Custody has NOT changed yet. A supervisor can say 'approve request 1 as <name>'.
+you> list pending approvals
+bot> Requests awaiting supervisor approval:
+       #1: AS-2026-0004 Priya Nair -> Priya Shah
+you> reject request 1 as Meera Rao
+bot> [SUCCESS] Request #1 rejected. Custody of AS-2026-0004 is unchanged.
+you> who has AS-2026-0004
+bot> AS-2026-0004 (site KD-12): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown).

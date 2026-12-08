@@ -1,0 +1,8 @@
+# S38: A first name with the wrong surname is not accepted as that person; a partial surname is
+
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> Anna Smith
+bot> I could not find a registered custodian in 'Anna Smith'. Type a name such as Anna Rossi, or an ID such as C-001. Who is the current custodian handing the sample over?
+you> Anna Ro
+bot> Noted: current custodian Anna Rossi. What seal ID is on the container right now (format SL-12345)?

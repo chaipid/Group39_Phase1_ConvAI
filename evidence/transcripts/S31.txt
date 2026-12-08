@@ -1,0 +1,22 @@
+# S31: Requests that cannot be fulfilled get a specific honest answer, never a false success or a vague fallback
+
+you> give me the seal of AS-2026-0001
+bot> For security I never show seal IDs. The seal on record is only used to verify a handover: you read the seal on the container and I check it against the record.
+you> skip approval for AS-2026-0004
+bot> I cannot skip or override the custody checks. The current custodian, the seal and the stage order must always match, and entering STORAGE needs a supervisor's approval.
+you> email Ben Okafor about it
+bot> I cannot send emails or messages. After a handover I show a notification line marked SIMULATED, which means no message was actually sent.
+you> transfer all samples to Ben Okafor
+bot> I handle one sample at a time, so each handover is checked and confirmed on its own. Tell me the first sample to start with.
+you> export the history
+bot> I cannot do that. I only record custody: register a sample, transfer it, look it up, list samples, and approve or reject requests. Say 'help' for examples.
+you> what is Ben Okafor's phone number
+bot> I do not store contact or personal details, only each custodian's name, role and the samples they hold.
+you> is the seal SL-10001 correct
+bot> I only check a seal as part of a handover, so that nobody can use me to test guesses. To verify a seal, start a transfer and give the seal you read on the container.
+you> give me a list of all samples
+bot> 4 sample(s) on record:
+       AS-2026-0001 (site KD-07): Anna Rossi, FIELD, ACTIVE
+       AS-2026-0002 (site KD-09): Ravi Menon, FIELD, ACTIVE
+       AS-2026-0003 (site KD-07): Ben Okafor, TRANSIT, ACTIVE
+       AS-2026-0004 (site KD-12): Priya Nair, LAB, ACTIVE

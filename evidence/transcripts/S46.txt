@@ -1,0 +1,22 @@
+# S46: A stray 'yes' is not a dead end: the reply says what can be done, using what was just discussed
+
+you> yes
+bot> I am not waiting for a yes or no answer right now. You can say, for example, 'list all samples', 'who has AS-2026-0001?' or 'help'.
+you> who has AS-2026-0002
+bot> AS-2026-0002 (site KD-09): held by Ravi Menon (C-002), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> ok yes
+bot> I am not waiting for a yes or no answer right now. With AS-2026-0002 you can say 'status of it', 'history of it' or 'transfer it'; or say 'list all samples', or 'help' for everything I can do.
+you> transfer AS-2026-0002 from Ravi Menon to Ben Okafor seal SL-10002
+bot> Please confirm: transfer AS-2026-0002 from Ravi Menon (C-002) to Ben Okafor (C-003), presenting seal SL-10002. Reply 'yes' to submit it or 'no' to cancel.
+you> no
+bot> Cancelled. Nothing was changed. Tell me the corrected details if you want to retry.
+you> yes
+bot> I am not waiting for a yes or no answer right now. Your last request was cancelled; send the corrected detail (a seal, site or name) to reopen it.
+you> transfer AS-2026-0002 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> yes
+bot> A yes or no does not answer that. I am waiting for this: Who is the current custodian handing the sample over? (Or say 'cancel' to drop this request.)
+you> no
+bot> A yes or no does not answer that. I am waiting for this: Who is the current custodian handing the sample over? (Or say 'cancel' to drop this request.)
+you> cancel
+bot> Cancelled. Nothing was changed.

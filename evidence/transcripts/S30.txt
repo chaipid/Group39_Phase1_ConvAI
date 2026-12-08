@@ -1,0 +1,8 @@
+# S30: A real new question in the middle of a task is answered; the unfinished task is dropped openly
+
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> Anna Rossi
+bot> Noted: current custodian Anna Rossi. What seal ID is on the container right now (format SL-12345)?
+you> status of it
+bot> (Dropped the unfinished request to transfer custody of a sample.) AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).

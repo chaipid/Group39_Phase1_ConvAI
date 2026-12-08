@@ -1,0 +1,4 @@
+# N5: Bare 'yes' with nothing pending does not execute anything
+
+you> yes
+bot> I am not waiting for a yes or no answer right now. You can say, for example, 'list all samples', 'who has AS-2026-0001?' or 'help'.

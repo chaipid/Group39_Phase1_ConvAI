@@ -1,0 +1,12 @@
+# S40: Registration: a loosely typed seal is accepted, a non-collector is refused at the name question, a bad seal is reported
+
+you> register AS-2026-0088 at site KD-88 collected by Ben seal SL12345
+bot> Ben Okafor is a courier, and samples can only be registered to a field collector. Who collected the sample?
+you> Anna Ro
+bot> Noted: collector Anna Rossi. Please confirm: register AS-2026-0088 at site KD-88, collected by Anna Rossi (C-001), seal SL-12345. Reply 'yes' to register it or 'no' to cancel.
+you> no
+bot> Cancelled. Nothing was changed. Tell me the corrected details if you want to retry.
+you> register AS-2026-0089 at site KD-01 collected by Anna Rossi seal SL-123
+bot> I could not read 'SL-123' as a seal ID; they look like SL-12345 (SL- and 5 digits). Please type the seal ID.
+you> SL-12346
+bot> Got the seal ID. Please confirm: register AS-2026-0089 at site KD-01, collected by Anna Rossi (C-001), seal SL-12346. Reply 'yes' to register it or 'no' to cancel.

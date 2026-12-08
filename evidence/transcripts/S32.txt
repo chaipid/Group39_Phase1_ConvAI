@@ -1,0 +1,14 @@
+# S32: After a refusal, just sending the corrected seal retries the same transfer
+
+you> transfer AS-2026-0003 from Ben Okafor to Priya Nair seal SL-10099
+bot> Please confirm: transfer AS-2026-0003 from Ben Okafor (C-003) to Priya Nair (C-004), presenting seal SL-10099. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [FAILED] The seal ID presented does not match the seal on record for AS-2026-0003.
+       No change was made to custody.
+       This attempt was recorded in the incident log.
+       Re-read the seal ID on the container. If the seal looks damaged or different, tell a supervisor.
+you> SL-10003
+bot> Retrying the last transfer with the same details. Please confirm: transfer AS-2026-0003 from Ben Okafor (C-003) to Priya Nair (C-004), presenting seal SL-10003. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0003 recorded: it is now held by Priya Nair (LAB).
+       Receiver notification [SIMULATED]: Notification to Priya Nair was simulated; no message was actually sent.

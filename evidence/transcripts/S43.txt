@@ -1,0 +1,16 @@
+# S43: 'sample' after an ID is not a bulk request; formats can be asked; nothing pending is said at once; goodbye really clears the task
+
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> goodbye
+bot> Goodbye. The unfinished request was dropped and nothing was changed.
+you> ok
+bot> I am not waiting for a yes or no answer right now. With AS-2026-0001 you can say 'status of it', 'history of it' or 'transfer it'; or say 'list all samples', or 'help' for everything I can do.
+you> Reject AS-2026-0003 sample
+bot> AS-2026-0003 (site KD-07): held by Ben Okafor (C-003), stage TRANSIT, status ACTIVE, 2 custody event(s). A seal is on record (not shown).
+you> what does a seal start with
+bot> A seal ID is 'SL-' followed by 5 digits, for example SL-12345.
+you> request number start with?
+bot> A request number is a plain number such as 1. Say 'list pending approvals' to see which requests are waiting.
+you> approve request
+bot> No transfer requests are awaiting approval, so there is nothing to approve. Nothing was changed.

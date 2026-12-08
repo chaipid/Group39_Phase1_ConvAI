@@ -1,0 +1,12 @@
+# S18: A useless answer to our own question is explained and the question repeated (not 'outside what I can help with')
+
+you> transfer AS-2026-0001 to Ben Okafor
+bot> Who is the current custodian handing the sample over?
+you> d
+bot> I could not find a registered custodian in 'd'. Type a name such as Anna Rossi, or an ID such as C-001. Who is the current custodian handing the sample over?
+you> Anna Rossi
+bot> Noted: current custodian Anna Rossi. What seal ID is on the container right now (format SL-12345)?
+you> zzz
+bot> 'zzz' does not look like a seal ID. What seal ID is on the container right now (format SL-12345)?
+you> SL-10001
+bot> Got the seal ID. Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.

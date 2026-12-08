@@ -1,0 +1,11 @@
+# S33: 'cancel' works at a choose-between-people question, as the prompt promises
+
+you> hand AS-2026-0001 to Ben Okafor and Priya Nair
+bot> You named more than one person for the receiver. Which one do you mean?
+       1. Ben Okafor (COURIER, C-003)
+       2. Priya Nair (LAB_TECH, C-004)
+     Type the number, the full name or the ID (or 'cancel').
+you> cancel
+bot> Cancelled. Nothing was changed.
+you> who has AS-2026-0001
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).

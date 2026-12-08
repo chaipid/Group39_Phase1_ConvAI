@@ -1,0 +1,14 @@
+# S26: Two receivers in one message: asks which one is meant, with a retry on an invalid answer
+
+you> transfer AS-2026-0001 from Anna Rossi to Ben Okafor and Priya Nair
+bot> You named more than one person for the receiver. Which one do you mean?
+       1. Ben Okafor (COURIER, C-003)
+       2. Priya Nair (LAB_TECH, C-004)
+     Type the number, the full name or the ID (or 'cancel').
+you> banana
+bot> That is not one of the options. You named more than one person for the receiver. Which one do you mean?
+       1. Ben Okafor (COURIER, C-003)
+       2. Priya Nair (LAB_TECH, C-004)
+     Type the number, the full name or the ID (or 'cancel').
+you> the first one
+bot> Noted: receiver Ben Okafor. What seal ID is on the container right now (format SL-12345)?

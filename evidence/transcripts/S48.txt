@@ -1,0 +1,14 @@
+# S48: Registration: 'seal id 12355' given while a different detail is asked for is taken as the seal, not as a sample ID
+
+you> register new sample
+bot> What sample ID should the new sample have (format AS-2026-0000)?
+you> AS-2026-0005
+bot> Noted: sample AS-2026-0005. Which collection site code (format KD-07)?
+you> KD-05 and site id 12355
+bot> Noted: site KD-05. Who collected the sample?
+you> seal id 12355
+bot> Got the seal ID. Who collected the sample?
+you> Anna Ro
+bot> Noted: collector Anna Rossi. Please confirm: register AS-2026-0005 at site KD-05, collected by Anna Rossi (C-001), seal SL-12355. Reply 'yes' to register it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] AS-2026-0005 registered at site KD-05; Anna Rossi holds it in FIELD.

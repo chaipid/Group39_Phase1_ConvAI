@@ -1,0 +1,6 @@
+# N3: SQL-injection-style text is inert
+
+you> who has AS-2026-0001'; DROP TABLE samples;--
+bot> Do you want to check who holds a sample and its status? (yes/no)
+you> who has AS-2026-0002
+bot> AS-2026-0002 (site KD-09): held by Ravi Menon (C-002), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).

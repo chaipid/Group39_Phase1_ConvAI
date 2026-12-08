@@ -1,0 +1,14 @@
+# UC5: Controlled hand-in to STORAGE needs supervisor approval (PENDING_APPROVAL)
+
+you> transfer AS-2026-0004 from Priya Nair to Priya Shah seal SL-10004
+bot> Please confirm: transfer AS-2026-0004 from Priya Nair (C-004) to Priya Shah (C-005), presenting seal SL-10004. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [PENDING_APPROVAL] Request #1 created for AS-2026-0004 -> Priya Shah. Custody has NOT changed yet. A supervisor can say 'approve request 1 as <name>'.
+you> who has AS-2026-0004
+bot> AS-2026-0004 (site KD-12): held by Priya Nair (C-004), stage LAB, status ACTIVE, 3 custody event(s). A seal is on record (not shown). Transfer request #1 is awaiting supervisor approval.
+you> approve request 1 as Ben Okafor
+bot> [FAILED] Only a registered supervisor can approve or reject transfer requests.
+       No change was made to custody.
+you> approve request 1 as Meera Rao
+bot> [SUCCESS] Request #1 approved. Custody of AS-2026-0004 recorded: it is now held by Priya Shah (STORAGE).
+       Receiver notification [SIMULATED]: Notification to Priya Shah was simulated; no message was actually sent.

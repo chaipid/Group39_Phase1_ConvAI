@@ -1,0 +1,7 @@
+# N9: Notification service down: transfer succeeds, failure is reported, never claimed sent
+
+you> transfer AS-2026-0001 from Anna Rossi to Ben Okafor seal SL-10001
+bot> Please confirm: transfer AS-2026-0001 from Anna Rossi (C-001) to Ben Okafor (C-003), presenting seal SL-10001. Reply 'yes' to submit it or 'no' to cancel.
+you> yes
+bot> [SUCCESS] Custody of AS-2026-0001 recorded: it is now held by Ben Okafor (TRANSIT).
+       Receiver notification [FAILED]: The notification service is unavailable; Ben Okafor was not notified.

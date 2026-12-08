@@ -1,0 +1,13 @@
+# S7: Ambiguous custodian name triggers a clarification question
+
+you> transfer AS-2026-0004 from Priya Nair to Priya
+bot> More than one custodian matches that name. Which one do you mean?
+       1. Priya Nair (LAB_TECH, C-004)
+       2. Priya Shah (ARCHIVIST, C-005)
+     Type the number, the full name or the ID (or 'cancel').
+you> the second one
+bot> Noted: receiver Priya Shah. What seal ID is on the container right now (format SL-12345)?
+you> SL-10004
+bot> Got the seal ID. Please confirm: transfer AS-2026-0004 from Priya Nair (C-004) to Priya Shah (C-005), presenting seal SL-10004. Reply 'yes' to submit it or 'no' to cancel.
+you> no
+bot> Cancelled. Nothing was changed. Tell me the corrected details if you want to retry.

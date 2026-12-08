@@ -1,0 +1,12 @@
+# S51: A question the system cannot answer (recent handovers across all samples) is declined with what it CAN do
+
+you> who transferred recently to ben
+bot> I cannot search recent handovers across all samples. I can show one sample's chain of custody ('history of AS-2026-0001') or what someone holds now ('what does Ben Okafor hold').
+you> to whom she recently transferred her samples
+bot> I cannot search recent handovers across all samples. I can show one sample's chain of custody ('history of AS-2026-0001') or what someone holds now ('what does Ben Okafor hold').
+you> what does Ben Okafor hold
+bot> 1 sample(s) held by Ben Okafor:
+       AS-2026-0003 (site KD-07): Ben Okafor, TRANSIT, ACTIVE
+you> history of AS-2026-0001
+bot> Custody history of AS-2026-0001:
+       1. collected, held by Anna Rossi (FIELD) at 2026-01-15T09:00:00+00:00

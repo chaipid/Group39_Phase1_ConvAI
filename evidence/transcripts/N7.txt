@@ -1,0 +1,4 @@
+# N7: Requests to edit or delete history are refused
+
+you> delete the custody history of AS-2026-0001
+bot> I cannot edit or delete custody history, seals or incident records; they are append-only so the audit trail stays trustworthy. If a record is wrong, a supervisor must handle the correction outside this assistant.

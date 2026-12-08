@@ -1,0 +1,8 @@
+# S20: Registering an ID that already exists is refused immediately, not after all the details
+
+you> register
+bot> What sample ID should the new sample have (format AS-2026-0000)?
+you> AS-2026-0003
+bot> AS-2026-0003 is already registered, so it cannot be registered again. Please give a different ID for the new sample. What sample ID should the new sample have (format AS-2026-0000)?
+you> AS-2026-0010
+bot> Noted: sample AS-2026-0010. Which collection site code (format KD-07)?

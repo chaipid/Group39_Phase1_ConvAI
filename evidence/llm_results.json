@@ -1,0 +1,52 @@
+{
+  "model": "llama3.2:3b",
+  "endpoint_host": "localhost",
+  "request_timeout_seconds": 120.0,
+  "details": {
+    "ollama_version": "ollama version is 0.34.0",
+    "architecture": "llama",
+    "parameters": "3.2B",
+    "quantization": "Q4_K_M",
+    "context_length": "131072",
+    "gpu": "NVIDIA GeForce GTX 1050 Ti, 4096 MiB, 536.23"
+  },
+  "workload": {
+    "file": "evaluation/llm_eval.json",
+    "utterances": 24,
+    "sha256_prefix": "561d29ad2bafa829"
+  },
+  "accept_threshold": 0.6,
+  "modes_compared": [
+    "llm_only"
+  ],
+  "batch_size": 1,
+  "temperature": 0,
+  "warmup_seconds": 51.27,
+  "repeated_runs": 1,
+  "per_run": [
+    {
+      "run": 1,
+      "llm_only": {
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "accepted_accuracy": 1.0
+      },
+      "llm_consulted": {
+        "llm_only": 16
+      }
+    }
+  ],
+  "latency_of_consulted_requests": {
+    "llm_only": {
+      "n": 16,
+      "mean_ms": 6628.6,
+      "p50_ms": 6423.4,
+      "p95_ms": 8080.7,
+      "max_ms": 8731.7
+    }
+  },
+  "consulted_requests_without_usable_answer": {
+    "llm_only": 0
+  }
+}

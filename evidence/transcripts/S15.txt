@@ -1,0 +1,18 @@
+# S15: Sample IDs typed loosely: spaces and case are accepted; partial IDs get a suggestion
+
+you> who has AS 2026 0001
+bot> AS-2026-0001 (site KD-07): held by Anna Rossi (C-001), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> who has as_2026_0002
+bot> AS-2026-0002 (site KD-09): held by Ravi Menon (C-002), stage FIELD, status ACTIVE, 1 custody event(s). A seal is on record (not shown).
+you> who has 2026-0003
+bot> I could not read '2026-0003' as a sample ID; they look like AS-2026-0000. Did you mean AS-2026-0003? Please type the sample ID.
+you> who has As 2026 001
+bot> I could not read 'As 2026 001' as a sample ID; they look like AS-2026-0000. Please type the sample ID.
+you> cancel
+bot> Cancelled. Nothing was changed.
+you> 2026-0001
+bot> I could not read '2026-0001' as a sample ID; they look like AS-2026-0000. Did you mean AS-2026-0001? Please type the sample ID.
+you> XYG
+bot> I did not understand that. Could you rephrase it, mentioning a sample ID if you have one?
+you> AS-2026 0001
+bot> Got AS-2026-0001. What would you like to do: check status, view history, or transfer custody?
