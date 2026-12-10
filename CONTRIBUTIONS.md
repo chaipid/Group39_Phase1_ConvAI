@@ -1,0 +1,67 @@
+# Individual contributions — Group 39
+
+> **DRAFT: the group must edit this file.** (Challenges for Members 1 and 4 happened during development; the Member 2
+> and 3 items are design risks that were handled up front. Describe your own real experience in the video.) Names, registration numbers, commit IDs, video timestamps and the
+> challenge/resolution text below are placeholders or suggestions. Each member must be able to explain, run and defend
+> their own module (the faculty may ask for a live walkthrough). Replace every `[ ]` before submission, and make sure
+> the commit history, report and video agree with this table.
+
+## Ownership matrix
+
+| Member | Registration No. | Module owned | Files / functions | Demonstrated in video | Repository evidence |
+|---|---|---|---|---|---|
+| Member 1 — Sumanth Reddy P | 2025AA05795 | Language understanding | `nlu.py` (`sanitize_input`, `extract_entities`, `NLU.parse`), `intent_classifier.py` (`IntentClassifier`), `llm_fallback.py`, `guards.py` (refusals), `data/intent_examples.json`, `evaluation/intent_eval.json`, `evaluation/llm_eval.json`, `evaluation/run_llm_eval.py`, `tests/test_nlu.py`, `tests/test_guards.py`, `tests/test_llm_fallback.py`, `tests/test_llm_http.py`, `tests/test_intent_modes.py` | [mm:ss – mm:ss] run `NLU.parse` on 3 inputs, show masked text and confidence | [commit IDs] |
+| Member 2 — Chaitra P | 2025AB05200 | Dialogue, replies and the `src/` folder structure | `__init__.py` (package marker), `models.py` and `identifiers.py` (the shared contract, started first); `nlg.py` (replies built only from tool results) with `tests/test_nlg.py`; `dialogue.py` (`DialogueSession`, slot filling, pending questions, corrections); `tests/test_dialogue_isolated.py` (dialogue tested alone with fakes); presents the folder-level structure of `src/custody_assistant/`; `tests/scenarios.py` (the scripted conversations); `tests/helpers.py` (shared test fixture) | [mm:ss – mm:ss] `src/` structure tour, multi-turn handover (UC2) and ambiguous-name clarification (S7) | [commit IDs] |
+| Member 3 — Amith P Kashyap | 2025AA05342 | Database, rules, tools, diagrams and evidence | `db.py`, `rules.py`, `tools.py` (`transfer_custody`, `decide_request`), `scripts/view_db.py`, `evaluation/run_evaluation.py`, `evaluation/metrics.py`, `evaluation/environment.py`, `tests/test_scenarios.py` (runs the scripted conversations), `docs/make_diagrams.py` (architecture diagrams), `tests/test_rules.py`, `tests/test_tools.py` | [mm:ss – mm:ss] seal/custodian mismatch rejection (UC3, UC4), supervisor approval (UC5), evidence folder | [commit IDs] |
+| Member 4 — Amiya Palai | 2025AA05041 | Interface, configuration, logging and report | `cli.py`, `config.py`, `logging_setup.py`, `run.py`, `docs/architecture.md`, `docs/RELEASES.md`, `report/build_report.py`, `report/content.py`, `tests/test_cli.py`, `tests/test_config.py` | [mm:ss – mm:ss] startup, replies built from tool results, test run and report | [commit IDs] |
+
+## How the work is divided (why the ownership is unambiguous)
+
+The code is layered, and each member owns one layer that can be run and tested on its own:
+
+1. **Shared contract** — `models.py` and `identifiers.py` (the result type, statuses, stages and ID formats) were agreed
+   by all four members first, because other files import them; Chaitra P (Member 2) started and maintains them, and they
+   import nothing else from the project. `config.py` and `logging_setup.py` (Member 4) are the other two files with no
+   project imports.
+2. **Independent layers** — rules and data (Member 3), language understanding (Member 1), the conversation manager
+   (Member 2), and the interface, replies, settings and report (Member 4). Each layer talks to the others only through the
+   contract, so a member can test their layer without the others.
+3. **Integration** — the scripted conversations in `tests/scenarios.py` run all layers together.
+
+The initial import of `src/` into the repository was pushed by Chaitra P on behalf of the group; later commits are made by
+each member for their own files. History is not rewritten or back-dated.
+
+## One technical challenge and its resolution per member (suggested — rewrite in your own words)
+
+* **Member 1:** raw Naive Bayes was ~100 % confident on out-of-domain text ("how do I bake bread"), so low-confidence
+  gating never fired. Fix: average the log-likelihood over the number of features, then scale the final confidence by
+  vocabulary coverage so unseen words count as missing evidence (`IntentClassifier.predict`, `NLU.parse`).
+* **Member 2:** design risk — slot values could leak between cases (a draft for one sample reusing the previous
+  custodian when the user switches to another sample). Resolution: a different sample ID clears the draft's slots (`_fill_slots`); covered by
+  `ResilienceTests.test_different_sample_does_not_inherit_old_slots`.
+* **Member 3:** design risk — a request approved later could act on stale facts (e.g. the sample was locked in the
+  meantime). Resolution: approval re-runs every
+  rule inside the same transaction and closes the request instead of applying it (`decide_request`); covered by
+  `test_request_invalid_at_approval_time_is_closed_not_applied`.
+* **Member 4:** SQLite connections leaked on start-up failure paths (found with `-W error::ResourceWarning`). Fix: the
+  connection is closed in `_open_session` when set-up fails, and test fixtures close theirs at exit.
+
+## Contribution declaration
+
+We declare that the identified contributions are accurate, code and evaluation evidence are authentic, AI assistance is
+disclosed, and every member can explain and reproduce their own work.
+
+| Member | Registration No. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
+|---|---|---|---|---|
+| 1 — Sumanth Reddy P | 2025AA05795 | [ ] | [ ] | [ ] |
+| 2 — Chaitra P | 2025AB05200 | [ ] | [ ] | [ ] |
+| 3 — Amith P Kashyap | 2025AA05342 | [ ] | [ ] | [ ] |
+| 4 — Amiya Palai | 2025AA05041 | [ ] | [ ] | [ ] |
+
+## AI assistance disclosure
+
+Claude Code (Anthropic, model Claude Sonnet 5.5) was used to draft the application code, tests, evaluation scripts,
+diagrams and documentation from the assignment brief (Group 39 topic: chain-of-custody coordinator; Python/CLI/SQLite).
+Generated components: every file in this repository except the assignment text itself. The group is responsible for
+reviewing, running and being able to explain all of it. [Group: confirm here which parts each member reviewed, and
+describe any changes you made after generation.]
