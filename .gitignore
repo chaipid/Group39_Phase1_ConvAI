@@ -3,3 +3,6 @@
 /data/
 __pycache__/
 *.pyc
+# local settings and OS files, never commit these (.env.example is the template)
+.env
+.DS_Store
