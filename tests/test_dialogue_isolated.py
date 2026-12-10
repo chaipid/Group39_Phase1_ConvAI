@@ -81,7 +81,7 @@ class FakeTools:
     def list_pending(self):
         return ToolResult(ToolStatus.SUCCESS, "list_pending", "OK", "none", {"requests": []})
 
-    def transfer_custody(self, sample_id, from_id, to_id, seal_id, new_seal_id=None):
+    def transfer_custody(self, sample_id, from_id, to_id, seal_id, new_seal_id=None, seal_damaged=False):
         self.calls.append(f"transfer_custody({sample_id}, {from_id}, {to_id}, {seal_id}, {new_seal_id})")
         return self._transfer_result
 
