@@ -264,10 +264,11 @@ SCENARIOS: tuple[Scenario, ...] = (
         _s("transfer it", ["Who is the current custodian"], ["Which sample ID", "new sample"]),
         _s("Priya Nair", ["Noted: current custodian Priya Nair", "Who is receiving"]),
     )),
-    Scenario("S38", "A first name with the wrong surname is not accepted as that person; a partial surname is", "scenario", (
+    Scenario("S38", "A first name with a wrong or incomplete surname is not accepted as that person; the registered name is", "scenario", (
         _s("transfer AS-2026-0001 to Ben Okafor", ["Who is the current custodian"]),
         _s("Anna Smith", ["could not find a registered custodian in 'Anna Smith'", "Who is the current custodian"], ["Noted"]),
-        _s("Anna Ro", ["Noted: current custodian Anna Rossi", "What seal ID"]),
+        _s("Anna Ros", ["could not find a registered custodian in 'Anna Ros'", "Who is the current custodian"], ["Noted"]),
+        _s("Anna Rossi", ["Noted: current custodian Anna Rossi", "What seal ID"]),
     )),
     Scenario("S39", "'How many X holds' is answered with the list; a choice can be changed with 'first one?' or \"Her's first one\"", "scenario", (
         _s("transfer AS-2026-0003 from Ben Okafor to Priya Nair seal SL-10003", ["Please confirm"]),
@@ -283,7 +284,7 @@ SCENARIOS: tuple[Scenario, ...] = (
     Scenario("S40", "Registration: a loosely typed seal is accepted, a non-collector is refused at the name question, a bad seal is reported", "scenario", (
         _s("register AS-2026-0088 at site KD-88 collected by Ben seal SL12345", ["Ben Okafor is a courier", "field collector", "Who collected the sample?"],
            ["Please confirm", "What seal ID", "[FAILED]"]),
-        _s("Anna Ro", ["Noted: collector Anna Rossi", "Please confirm: register AS-2026-0088 at site KD-88", "SL-12345"], ["What seal ID"]),
+        _s("Anna Rossi", ["Noted: collector Anna Rossi", "Please confirm: register AS-2026-0088 at site KD-88", "SL-12345"], ["What seal ID"]),
         _s("no", ["Cancelled"]),
         _s("register AS-2026-0089 at site KD-01 collected by Anna Rossi seal SL-123", ["could not read 'SL-123' as a seal ID", "SL-12345"],
            ["Please confirm", "Who collected"]),
@@ -357,7 +358,7 @@ SCENARIOS: tuple[Scenario, ...] = (
         _s("AS-2026-0005", ["Noted: sample AS-2026-0005", "site code"]),
         _s("KD-05 and site id 12355", ["Noted: site KD-05", "Who collected the sample?"]),
         _s("seal id 12355", ["Got the seal ID", "Who collected the sample?"], ["sample ID", "did not recognise"]),
-        _s("Anna Ro", ["Noted: collector Anna Rossi", "Please confirm: register AS-2026-0005 at site KD-05", "SL-12355"]),
+        _s("Anna Rossi", ["Noted: collector Anna Rossi", "Please confirm: register AS-2026-0005 at site KD-05", "SL-12355"]),
         _s("yes", ["[SUCCESS] AS-2026-0005 registered"]),
     )),
     Scenario("S49", "A stray yes/no in front of a real request does not hide it ('no help', 'ok list samples')", "scenario", (

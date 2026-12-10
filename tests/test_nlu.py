@@ -129,8 +129,10 @@ class IntentTests(unittest.TestCase):
         def ids(text):
             return [m.custodian_id for m in extract_entities(text, self.custodians)[0].custodians]
         self.assertEqual(["C-001"], ids("Anna Rossi"))
-        self.assertEqual(["C-001"], ids("Anna Ro"))              # a prefix of the surname is a partial name
-        self.assertEqual(["C-005"], ids("Priya Sh"))             # and it narrows between two Priyas
+        self.assertEqual([], ids("Anna Ro"))                     # a prefix of the surname is not the registered name
+        self.assertEqual([], ids("Anna Ros"))                    # nor is an incomplete surname
+        self.assertEqual(["C-005"], ids("Priya Shah"))           # the full surname narrows between two Priyas
+        self.assertEqual([], ids("Priya Sh"))                    # an incomplete one does not
         self.assertEqual([], ids("Anna Smith"))                  # a different surname: nobody
         self.assertEqual([], ids("anna smith"))                  # also when typed in lower case as a bare answer
         self.assertEqual([None], ids("Priya"))                   # unchanged: still ambiguous
