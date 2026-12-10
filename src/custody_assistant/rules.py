@@ -17,6 +17,7 @@ def check_transfer(
     claimed_from_id: str,
     presented_seal_id: str,
     receiver: Optional[Custodian],
+    seal_damaged: bool = False,
 ) -> list[Violation]:
     """Return every rule the proposed transfer breaks (empty list means allowed)."""
     # All rules are collected, not just the first failure: the user sees every reason at once, and the incident log records
@@ -41,6 +42,13 @@ def check_transfer(
         violations.append(Violation(
             "SEAL_MISMATCH",
             f"The seal ID presented does not match the seal on record for {sample.sample_id}.",
+        ))
+
+    # A seal reported broken or tampered with means the container may have been opened: the sample must not move on.
+    if seal_damaged:
+        violations.append(Violation(
+            "SEAL_DAMAGED",
+            f"The seal on {sample.sample_id} was reported damaged, so it cannot be handed over until a supervisor reviews it.",
         ))
 
     if receiver is None or not receiver.active:

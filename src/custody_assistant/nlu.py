@@ -62,6 +62,23 @@ _SEAL_WORD_RE = re.compile(r"(?<![A-Za-z0-9-])seal(?:\s+(?:id|number|no\.?))?\s*
 # Looks like a seal but has the wrong number of digits ("SL-123"): reported to the user instead of being silently dropped.
 _NEAR_SEAL_RE = re.compile(
     r"(?<![A-Za-z0-9-])(?:SL[-\s_]?|seal\s+(?:id|number|no\.?)\s*(?:is\s*|[:=#]\s*)?)(\d{1,4}|\d{6,})(?![A-Za-z0-9-])", re.I)
+# A seal typed with a letter inside the number ("SL-1X001", "SL-1OOO1" with letter O): also reported, never silently dropped.
+_NEAR_SEAL_MIXED_RE = re.compile(
+    r"(?<![A-Za-z0-9-])SL[-\s_]?(?=[A-Za-z0-9]*\d)(?=\d*[A-Za-z])[A-Za-z0-9]{3,8}(?![A-Za-z0-9-])", re.I)
+# "the seal is broken", "seal SL-10001, torn", "tampered seal": the container may have been opened.
+_SEAL_DAMAGED_RE = re.compile(
+    r"\bseal\b[^.?!;]{0,40}?\b(broken|torn|cut|damaged|tampered|opened|missing|ripped|split|loose)\b"
+    r"|\b(broken|torn|cut|damaged|tampered|opened|ripped|split|loose)\s+seal\b", re.I)
+_NEGATION_RE = re.compile(r"(?:\bnot|\bnever|\bno|n'?t)\s*(?:been\s+)?$", re.I)   # not / isn't / hasn't (been)
+
+
+def seal_reported_damaged(text: str) -> bool:
+    """True when the message says the seal is damaged ("the seal is broken"), but not "the seal is not broken"."""
+    for m in _SEAL_DAMAGED_RE.finditer(text):
+        word_start = m.start(1) if m.group(1) else m.start(2)
+        if not _NEGATION_RE.search(text[max(0, word_start - 15):word_start]):
+            return True
+    return False
 _SITE_RE = re.compile(rf"(?<![A-Za-z0-9-])({SITE_CODE_BODY})(?![A-Za-z0-9-])", re.I)
 # Something shaped like a sample ID but not valid (e.g. "S-2026-0003"): flagged so the user is told, not ignored.
 _NEAR_SAMPLE_RE = re.compile(r"(?<![A-Za-z0-9-])([A-Za-z]{1,4})([-\s_]?)(\d{4})([-\s_]?)(\d{3,5})(?![A-Za-z0-9-])")
@@ -235,6 +252,7 @@ class Entities:
     near_miss_seal_ids: tuple[str, ...] = ()  # as typed, e.g. "SL-123": a seal with the wrong number of digits
     near_miss_sample_ids: tuple[tuple[str, Optional[str]], ...] = ()  # (as typed, suggested valid ID or None)
     code_like_terms: tuple[str, ...] = ()  # unfamiliar code-like words, e.g. "XYG" (set by NLU.parse)
+    seal_damaged: bool = False  # "the seal is broken / torn / tampered": the transfer must be refused
 
 
 @dataclass(frozen=True)
@@ -300,17 +318,17 @@ _NEXT_WORD_RE = re.compile(r"\s+([A-Za-z][A-Za-z'-]*)")
 
 
 def _narrow_by_next_word(work: str, end: int, surnames: dict[str, str], known_words: set[str]) -> tuple[str, ...]:
-    """A first name followed by another word: keep only people whose surname fits that word.
+    """A first name followed by another word: keep only people whose surname is exactly that word.
 
-    "Anna Ro" narrows to Anna Rossi, but "Anna Smith" fits nobody: it names a different person, so it must not
-    silently become Anna Rossi (the wrong custodian in a custody record).
+    "Anna Rossi" resolves to Anna Rossi, but "Anna Smith" and the incomplete "Anna Ros" fit nobody: a custodian is named
+    by the registered name or ID, so neither may silently become Anna Rossi (the wrong custodian in a custody record).
     """
     m = _NEXT_WORD_RE.match(work, end)
     if not m:
         return tuple(surnames)
     word = m.group(1)
     lowered = word.lower()
-    fitting = tuple(cid for cid, surname in surnames.items() if len(lowered) >= 2 and surname.startswith(lowered))
+    fitting = tuple(cid for cid, surname in surnames.items() if surname == lowered)
     if fitting:
         return fitting
     if lowered in known_words or lowered in _NAME_FOLLOWERS:
@@ -391,6 +409,7 @@ def extract_entities(text: str, custodians: Sequence[Custodian]) -> tuple[Entiti
         return "SEALID"
 
     work = _NEAR_SEAL_RE.sub(_take_near_seal, work)
+    work = _NEAR_SEAL_MIXED_RE.sub(_take_near_seal, work)
 
     # Site codes are matched after samples and seals are masked, otherwise parts of "AS-2026-0001" would look like a site.
     site_codes = tuple(m.group(1).upper() for m in _SITE_RE.finditer(work))
@@ -448,6 +467,7 @@ def extract_entities(text: str, custodians: Sequence[Custodian]) -> tuple[Entiti
         person_pronoun=person_pronoun,
         ordinal=_ORDINALS[ordinal_match.group(1).lower()] if ordinal_match else None,
         near_miss_sample_ids=tuple(near_misses),
+        seal_damaged=seal_reported_damaged(text),
     )
     return entities, masked
 

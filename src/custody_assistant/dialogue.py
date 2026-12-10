@@ -39,6 +39,9 @@ MAX_ANSWER_WORDS = 3   # a reply this short to one of our questions is treated a
 CONFIRMED_INTENTS = frozenset({"register_sample", "transfer_custody"})
 PERSON_SLOTS = frozenset({"from_id", "to_id", "collector_id", "approver_id", "holder_id"})
 HOLDER_LOOKUP_INTENTS = frozenset({"get_status", "get_history"})  # "status of the sample held by Anna"
+# Real greeting wording. A language model can label a mistyped name or word as "greeting"; without one of these words the
+# label is not trusted while a question of ours is open.
+_GREETING_WORD_RE = re.compile(r"\b(?:hello|hi|hey|hiya|howdy|greetings|namaste|good\s+(?:morning|afternoon|evening|day))\b", re.I)
 # A yes/no word at the start of a message that has nothing to confirm: "no help", "ok list samples".
 _LEADING_POLARITY_RE = re.compile(
     r"^\W*(?:yes|y|yeah|yep|yup|sure|ok|okay|confirm|confirmed|go ahead|proceed|correct|affirmative|no|n|nope|nah|negative|wrong|incorrect)\b[\s,.:;!?-]*",
@@ -424,7 +427,8 @@ class DialogueSession:
             return self._reply("Cancelled. Nothing was changed. Tell me the corrected details if you want to retry.", "cancel")
         if polarity is None and st.frame is not None and self._is_correction(parse, st.frame):
             return self._correct_pending(st.frame, parse)
-        if moved_on:
+        # A greeting is never a reason to throw the draft away: a language model can misread a typo such as "eys" as "hello".
+        if moved_on and parse.intent != "greeting":
             st.pending, st.frame = None, None
             return None
         return self._reply(nlg.reprompt_confirmation(pending.payload.get("summary", "")), "confirm")
@@ -489,6 +493,10 @@ class DialogueSession:
             return False
         if parse.entity_only:  # just IDs/names/numbers that did not fit the question: never a new task by itself
             return True
+        if _REAL_WORD_RE.search(parse.masked) is None:
+            return True   # digits or symbols only ("10001"): never a new task, whatever intent the model gave it
+        if parse.intent == "greeting" and not _GREETING_WORD_RE.search(parse.text):
+            return True   # the model read a near-miss name or a typo as "hello": it is a bad answer to our question
         if parse.intent in ("cancel", "help", "greeting", "goodbye"):
             return False
         plausible_new_task = (parse.intent in TASK_INTENTS and parse.confidence >= CLARIFY_MIN_CONFIDENCE
@@ -570,6 +578,8 @@ class DialogueSession:
                 slots["seal_id"] = seals[0]
             if intent == "transfer_custody" and e.new_seal_ids:
                 slots["new_seal_id"] = e.new_seal_ids[0]
+            if intent == "transfer_custody" and e.seal_damaged:
+                slots["seal_damaged"] = "yes"   # shown on the confirmation and sent to the backend, which refuses and locks
         if intent == "register_sample" and e.site_codes:
             slots["site_code"] = e.site_codes[0]
         if intent == "list_samples" and e.list_limit:
@@ -579,8 +589,10 @@ class DialogueSession:
         problem = self._assign_custodians(frame, parse, correcting)
         if problem is not None:
             return problem
-        if (intent in ("transfer_custody", "register_sample") and e.near_miss_seal_ids
-                and "seal_id" not in slots and not e.seal_ids):
+        if (intent in ("transfer_custody", "register_sample") and e.near_miss_seal_ids and not e.seal_ids):
+            # The latest seal typed is unreadable: drop any seal from an earlier message, so the confirmation can never
+            # silently reuse a seal the user did not give this time.
+            slots.pop("seal_id", None)
             frame.awaiting = "seal_id"   # keep everything else; only the seal needs retyping
             return self._reply(nlg.unreadable_seal(e.near_miss_seal_ids[0]), intent)
         return None
@@ -730,7 +742,8 @@ class DialogueSession:
         st, s = self.state, frame.slots
         calls = {
             "transfer_custody": lambda: self._tools.transfer_custody(
-                s["sample_id"], s["from_id"], s["to_id"], s["seal_id"], s.get("new_seal_id")),
+                s["sample_id"], s["from_id"], s["to_id"], s["seal_id"], s.get("new_seal_id"),
+                seal_damaged=bool(s.get("seal_damaged"))),
             "register_sample": lambda: self._tools.register_sample(
                 s["sample_id"], s["site_code"], s["collector_id"], s["seal_id"]),
             "get_status": lambda: self._tools.get_status(s["sample_id"]),

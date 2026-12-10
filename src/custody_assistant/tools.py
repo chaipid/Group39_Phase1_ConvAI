@@ -15,7 +15,7 @@ from . import rules
 from .identifiers import is_custodian_id, is_sample_id, is_seal_id, is_site_code
 from .logging_setup import get_logger
 from .models import (
-    ROLE_STAGE, SAMPLE_STATUS_ACTIVE, SUPERVISOR_ROLE,
+    ROLE_STAGE, SAMPLE_STATUS_ACTIVE, SAMPLE_STATUS_COMPROMISED, SEAL_MISMATCH_LOCK_LIMIT, SUPERVISOR_ROLE,
     Custodian, Sample, ToolResult, ToolStatus,
 )
 
@@ -157,12 +157,41 @@ class CustodyTools:
         )
 
     def _violations_for(self, sample: Sample, from_id: str, seal_id: str,
-                        receiver: Optional[Custodian], new_seal_id: Optional[str]):
+                        receiver: Optional[Custodian], new_seal_id: Optional[str], seal_damaged: bool = False):
         """The pure rules plus the one rule that needs the database: a replacement seal must not already belong to a sample."""
-        violations = rules.check_transfer(sample, from_id, seal_id, receiver)
+        violations = rules.check_transfer(sample, from_id, seal_id, receiver, seal_damaged)
         if new_seal_id and self._seal_in_use(new_seal_id):
             violations.append(rules.Violation("NEW_SEAL_IN_USE", "The replacement seal ID is already assigned to another sample."))
         return violations
+
+    def _lock_if_compromised(self, sample: Sample, codes: set) -> bool:
+        """Lock the sample (COMPROMISED) after a damaged seal or repeated wrong seal IDs. Must run inside a transaction.
+
+        Without this, a wrong seal only logged an incident, so the seal could be guessed by trying numbers one by one.
+        """
+        if sample.status != SAMPLE_STATUS_ACTIVE:
+            return False
+        reason = None
+        if "SEAL_DAMAGED" in codes:
+            reason = "seal reported damaged"
+        elif "SEAL_MISMATCH" in codes:
+            since = self._conn.execute(
+                "SELECT COALESCE(MAX(recorded_at), '') FROM custody_events WHERE sample_id = ?", (sample.sample_id,)
+            ).fetchone()[0]
+            # Strictly after the last custody event: timestamps have one-second resolution, so ">=" would count wrong seals
+            # tried just before a successful handover (same second) against the next custodian and lock the sample wrongly.
+            wrong = self._conn.execute(
+                "SELECT COUNT(*) FROM incidents WHERE sample_id = ? AND kind = 'SEAL_MISMATCH' AND recorded_at > ?",
+                (sample.sample_id, since),
+            ).fetchone()[0]
+            if wrong >= SEAL_MISMATCH_LOCK_LIMIT:
+                reason = f"{wrong} wrong seal IDs presented"
+        if reason is None:
+            return False
+        self._conn.execute("UPDATE samples SET status = ? WHERE sample_id = ?",
+                           (SAMPLE_STATUS_COMPROMISED, sample.sample_id))
+        self._record_incident(sample.sample_id, "SAMPLE_COMPROMISED", f"Sample locked: {reason}")
+        return True
 
     def _notify(self, receiver: Custodian, sample_id: str) -> dict:
         text = f"Custody of {sample_id} has been transferred to you."
@@ -221,7 +250,7 @@ class CustodyTools:
 
     @_guarded
     def transfer_custody(self, sample_id: str, from_id: str, to_id: str, presented_seal_id: str,
-                         new_seal_id: Optional[str] = None) -> ToolResult:
+                         new_seal_id: Optional[str] = None, seal_damaged: bool = False) -> ToolResult:
         """Hand a sample to the next stage's custodian, after every rule passes. May instead create an approval request."""
         action = "transfer_custody"
         checks = ((is_sample_id(sample_id), "sample ID"), (is_custodian_id(from_id), "current-custodian ID"),
@@ -236,13 +265,14 @@ class CustodyTools:
             if sample is None:
                 return _fail(action, "NOT_FOUND", f"No sample {sample_id} is registered.")
             receiver = self._load_custodian(to_id)
-            violations = self._violations_for(sample, from_id, presented_seal_id, receiver, new_seal_id)
+            violations = self._violations_for(sample, from_id, presented_seal_id, receiver, new_seal_id, seal_damaged)
             if violations:
                 # Each broken rule is logged as an incident (the audit trail of suspicious attempts) and nothing else changes.
                 for v in violations:
                     self._record_incident(sample_id, v.code, f"Rejected transfer attempt: {v.code} (from={from_id}, to={to_id})")
+                locked = self._lock_if_compromised(sample, {v.code for v in violations})
                 return _fail(action, violations[0].code, violations[0].message, sample_id=sample_id,
-                             incident_logged=True, violations=[(v.code, v.message) for v in violations])
+                             incident_logged=True, locked=locked, violations=[(v.code, v.message) for v in violations])
 
             if rules.requires_approval(ROLE_STAGE[receiver.role]):
                 # Entering STORAGE: only one open request per sample, and custody stays where it is until a supervisor approves.

@@ -4,13 +4,16 @@ import argparse
 import dataclasses
 import sqlite3
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Optional, TextIO
 
 from . import db
 from .config import ConfigError, Settings, load_settings
 from .dialogue import DialogueSession
-from .llm_fallback import LLMFallback
+from .llm_fallback import LLMFallback, _NoRedirect, validate_endpoint
 from .logging_setup import configure_logging, get_logger
 from .nlu import NLU
 from .tools import CustodyTools, make_notifier
@@ -35,6 +38,39 @@ def build_nlu(settings: Settings) -> NLU:
         return NLU.from_examples(llm, mode=settings.intent_mode)
     except (OSError, ValueError) as exc:  # missing or malformed training data is not a database problem
         raise ConfigError(f"cannot load the intent training data ({type(exc).__name__}: {exc})") from exc
+
+
+def model_reachable(base_url: str, timeout: float = 2.0) -> bool:
+    """One quick request to an already validated model address. Any HTTP answer (even 404) means a server is listening.
+
+    Redirects are refused, like in the model client, so the probe cannot be bounced to a host outside the allowlist.
+    """
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(base_url, timeout=timeout):  # noqa: S310 - validated by the caller
+            return True
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        return True
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        # Only the host is logged: the base URL may carry credentials.
+        get_logger().warning("model server probe failed", extra={
+            "code": "MODEL_PROBE_FAILED", "host": urllib.parse.urlparse(base_url).hostname, "error": type(exc).__name__})
+        return False
+
+
+def warn_if_model_unreachable(settings: Settings) -> None:
+    """In llm_only / llm_first the model reads every message; if its server is down, say so once at start-up instead of
+    letting every reply turn into "I am not sure what you want to do"."""
+    if settings.intent_mode not in ("llm_only", "llm_first") or not settings.llm_enabled:
+        return
+    try:
+        validate_endpoint(settings.llm_base_url, settings.llm_allowed_hosts)
+    except ConfigError:
+        return   # a disallowed address is reported by build_nlu; it must never be contacted, not even to test it
+    if not model_reachable(settings.llm_base_url):
+        print(f"warning: the language model server at {settings.llm_base_url} is not reachable, so messages will not be "
+              "understood in this mode. Start the model server (for example 'ollama serve') or run with "
+              "CUSTODY_INTENT_MODE=builtin.", file=sys.stderr)
 
 
 def build_session(settings: Settings, conn: sqlite3.Connection) -> DialogueSession:
@@ -110,6 +146,7 @@ def _open_session(args: argparse.Namespace) -> tuple[sqlite3.Connection, Dialogu
             db.seed_demo_data(conn)
         if not db.is_initialised(conn):
             raise MissingSchema
+        warn_if_model_unreachable(settings)
         return conn, build_session(settings, conn)
     except BaseException:   # BaseException on purpose: close the connection even on Ctrl-C during start-up, then re-raise
         conn.close()

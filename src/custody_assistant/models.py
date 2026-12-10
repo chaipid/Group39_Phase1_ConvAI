@@ -45,6 +45,9 @@ TASK_INTENTS = frozenset({
 # A COMPROMISED sample is locked: the rules refuse to move it until a person reviews it.
 SAMPLE_STATUS_ACTIVE = "ACTIVE"
 SAMPLE_STATUS_COMPROMISED = "COMPROMISED"
+# After this many wrong seal IDs for one sample since its last custody event, the sample is locked (COMPROMISED):
+# otherwise anyone could keep guessing seal IDs until one passes the check.
+SEAL_MISMATCH_LOCK_LIMIT = 3
 
 
 @dataclass(frozen=True)

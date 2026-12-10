@@ -43,6 +43,7 @@ _HOW_TO_FIX = {
     "RECEIVER_UNKNOWN": "The receiver must be a registered, active custodian. Check the name.",
     "SAME_CUSTODIAN": "The receiver already holds this sample; choose someone else.",
     "SAMPLE_LOCKED": "This sample is flagged and cannot move until a supervisor reviews it.",
+    "SEAL_DAMAGED": "A damaged seal means the container may have been opened. Do not hand it over; a supervisor must review it.",
     "FINAL_STAGE": "The sample is already in STORAGE, the last stage.",
 }
 
@@ -75,6 +76,7 @@ def cannot_provide(slot: str) -> str:
 _TIPS = {
     "CUSTODIAN_MISMATCH": "Check who holds it with 'who has <sample ID>' and have that person hand it over.",
     "SEAL_MISMATCH": "Re-read the seal ID on the container. If the seal looks damaged or different, tell a supervisor.",
+    "SEAL_DAMAGED": "Keep the container as it is and tell a supervisor; it cannot be handed over until it is reviewed.",
 }
 
 # One question per missing detail. The dialogue manager asks them one at a time, in a fixed order, so the user is never
@@ -142,7 +144,8 @@ def modify_refused() -> str:
 
 def fallback(failures: int) -> str:
     """"Did not understand". From the third miss in a row the full help list is added, so the user is not left guessing."""
-    base = "I did not understand that. Could you rephrase it, mentioning a sample ID if you have one?"
+    base = ("I did not understand that. I only handle sample custody (handovers, registering samples, status, history "
+            "and approvals). Could you rephrase it, mentioning a sample ID if you have one?")
     return base + ("\n" + HELP_TEXT if failures >= 2 else "")
 
 
@@ -232,8 +235,10 @@ def seal_without_task() -> str:
 
 
 def seal_in_use(replacement: bool = False) -> str:
-    what = "That replacement seal" if replacement else "That seal ID"
-    return (f"{what} is already assigned to another sample, and every container has its own seal, so it cannot be used again. "
+    if replacement:
+        return ("That replacement seal is already assigned to another sample, so it cannot be used. The summary below is "
+                "without re-sealing; mention a different new seal if you want to re-seal the container.")
+    return ("That seal ID is already assigned to another sample, and every container has its own seal, so it cannot be used again. "
             "Please give the seal that is on this container.")
 
 
@@ -389,6 +394,8 @@ def confirm_summary(intent: str, slots: Mapping[str, str], names: Mapping[str, s
         )
         if slots.get("new_seal_id"):
             text += f", re-sealed with {slots['new_seal_id']}"
+        if slots.get("seal_damaged"):
+            text += " (seal reported DAMAGED)"
         return text + ". Reply 'yes' to submit it or 'no' to cancel."
     return (
         f"Please confirm: register {slots['sample_id']} at site {slots['site_code']}, collected by "
@@ -432,6 +439,8 @@ def _render_failure(result: ToolResult) -> str:
         lines.append("  No change was made to custody.")
     if result.data.get("incident_logged"):
         lines.append("  This attempt was recorded in the incident log.")
+    if result.data.get("locked"):
+        lines.append(f"  {result.data.get('sample_id', 'The sample')} is now locked (COMPROMISED) until a supervisor reviews it.")
     tip = _TIPS.get(result.code)
     if tip:
         lines.append(f"  {tip}")
