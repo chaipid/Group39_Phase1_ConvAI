@@ -14,6 +14,19 @@ class SanitizeTests(unittest.TestCase):
     def test_whitespace_and_control_characters_are_normalised(self):
         self.assertEqual("who has it", sanitize_input("  who\x00 has\t it \n"))
 
+    def test_typographic_dashes_become_plain_hyphens(self):
+        # IDs pasted from a PDF or Word document often use non-breaking hyphens or en dashes.
+        for dash in ("‐", "‑", "‒", "–", "—", "−"):
+            self.assertEqual("who has AS-2026-0001", sanitize_input(f"who has AS{dash}2026{dash}0001"), repr(dash))
+
+    def test_ids_with_typographic_dashes_are_recognised(self):
+        _, tools = helpers.make_tools()
+        custodians = tools.custodian_directory().data["custodians"]
+        text = sanitize_input("transfer AS‑2026‑0001 to Ben, seal SL–10001")
+        entities = extract_entities(text, custodians)[0]
+        self.assertEqual(("AS-2026-0001",), entities.sample_ids)
+        self.assertEqual(("SL-10001",), entities.seal_ids)
+
     def test_rejects_empty_oversized_and_non_text(self):
         for bad in ("", "   ", "x" * 501, None, 42):
             with self.assertRaises(InvalidInput):
