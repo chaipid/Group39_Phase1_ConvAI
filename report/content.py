@@ -1,4 +1,3 @@
-
 """Report and architecture-document content shared by report/build_report.py.
 
 Keeping tables here as data means docs/architecture.md and the PDF report cannot disagree.
