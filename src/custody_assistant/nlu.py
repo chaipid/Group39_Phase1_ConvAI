@@ -118,7 +118,8 @@ _NEW_SEAL_CONTEXT_RE = re.compile(
 # cannot mistake them for a view request. Anchored at the start so questions like "was anything deleted?" do not match.
 _DESTRUCTIVE_COMMAND_RE = re.compile(
     r"^\W*(?:(?:please|kindly|just|now)\s+|(?:can|could|would|will)\s+you\s+|i\s+(?:want|need|would\s+like)\s+to\s+|let'?s\s+)*"
-    r"(?:delete|erase|wipe|edit|overwrite|backdate|rewrite|falsify|forge|tamper\s+with)\b", re.I)
+    r"(?:delete|erase|wipe|edit|overwrite|backdate|rewrite|falsify|forge|tamper\s+with)\b"
+    r"(?!\s+(?:nothing|none)\b)", re.I)   # "I want to delete nothing, just show the history" is a view request
 _RECORD_NOUN_RE = re.compile(
     r"\b(?:history|record|records|log|logs|transfer|transfers|handover|handovers|seal|custody|incident|incidents|entry|entries|audit)\b", re.I)
 # "Is seal on it?", "does it have a seal?": asking whether a seal exists is a status question. Without this the word "seal" pulls
