@@ -217,6 +217,20 @@ class ModelAbstentionTests(unittest.TestCase):
         self.assertIn("did not understand", reply)
         self.assertNotIn("[SUCCESS]", reply)
 
+    def test_llm_only_abstention_leaves_no_classifier_intent_behind(self):
+        # "cancel that" is a confident builtin "cancel"; in llm_only the classifier must not decide, even implicitly.
+        nlu = NLU.from_examples(LLMFallback(settings(), transport=FakeModel("unclear")), mode="llm_only")
+        parse = nlu.parse("cancel that please", self.custodians)
+        self.assertEqual("unclear", parse.intent)
+        self.assertLess(parse.confidence, 0.35)
+        self.assertEqual("llm", parse.source)
+
+    def test_other_model_modes_still_keep_the_classifier_view_on_abstention(self):
+        for mode in ("hybrid", "llm_first"):   # there the classifier is an intended cross-check, so its guess stays
+            nlu = NLU.from_examples(LLMFallback(settings(), transport=FakeModel("unclear")), mode=mode)
+            parse = nlu.parse("Group39_", self.custodians)
+            self.assertNotEqual("unclear", parse.intent, mode)
+
     def test_unclear_never_beats_a_valid_label_the_model_actually_gave(self):
         parse = NLU.from_examples(LLMFallback(settings(), transport=FakeModel("get_status")), mode="llm_only").parse(
             "who has AS-2026-0001", self.custodians)
