@@ -72,12 +72,32 @@ _SEAL_DAMAGED_RE = re.compile(
 _NEGATION_RE = re.compile(r"(?:\bnot|\bnever|\bno|n'?t)\s*(?:been\s+)?$", re.I)   # not / isn't / hasn't (been)
 
 
+# Other things that travel with a sample. "seal intact, the box is broken" reports damage to the box, not the seal; a
+# damaged seal locks the sample, so that sentence must not count. "the seal on the box is broken" still does: there the
+# object only says which seal is meant (it follows a preposition and is removed before the check).
+_OTHER_OBJECT_RE = re.compile(
+    r"\b(?:box|boxes|bag|bags|lid|lids|label|labels|container|tube|tag|case|jar|vial|crate|tray|packaging|package|"
+    r"wrapper|sleeve|cap|bottle|envelope|pouch|tape|cover)\b", re.I)
+_OBJECT_AFTER_PREPOSITION_RE = re.compile(
+    r"\b(?:on|of|for|around|over|across|from|to|at)\s+(?:the|this|that|a|an|its|their)?\s*" + _OTHER_OBJECT_RE.pattern, re.I)
+
+
 def seal_reported_damaged(text: str) -> bool:
-    """True when the message says the seal is damaged ("the seal is broken"), but not "the seal is not broken"."""
+    """True when the message says the seal is damaged ("the seal is broken").
+
+    Not when the damage is negated ("the seal is not broken"), and not when the damage word belongs to another object
+    named between "seal" and that word ("seal intact, the lid is loose").
+    """
     for m in _SEAL_DAMAGED_RE.finditer(text):
         word_start = m.start(1) if m.group(1) else m.start(2)
-        if not _NEGATION_RE.search(text[max(0, word_start - 15):word_start]):
-            return True
+        if _NEGATION_RE.search(text[max(0, word_start - 15):word_start]):
+            continue
+        if m.group(1):   # "seal ... broken": look at what sits between the two words
+            between = _OBJECT_AFTER_PREPOSITION_RE.sub(" ", text[m.start() + 4:word_start])
+            if _OTHER_OBJECT_RE.search(between):
+                # Re-check from just after this "seal": a later mention ("the box and the seal are broken") still counts.
+                return seal_reported_damaged(text[m.start() + 4:])
+        return True
     return False
 _SITE_RE = re.compile(rf"(?<![A-Za-z0-9-])({SITE_CODE_BODY})(?![A-Za-z0-9-])", re.I)
 # Something shaped like a sample ID but not valid (e.g. "S-2026-0003"): flagged so the user is told, not ignored.
