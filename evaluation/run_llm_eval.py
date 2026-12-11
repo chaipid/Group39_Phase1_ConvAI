@@ -1,15 +1,17 @@
-"""Measure the selected conversational intent mode: llm_only.
+"""Measure the selected conversational intent mode (llm_only), optionally against the other modes.
 
 Needs a configured model (see .env.example: CUSTODY_LLM_BASE_URL, CUSTODY_LLM_MODEL,
 CUSTODY_LLM_ALLOWED_HOSTS).  Run it after the model server is up:
 
-    python evaluation/run_llm_eval.py            # writes evidence/llm_results.json
+    python evaluation/run_llm_eval.py                     # llm_only; writes evidence/llm_results.json
+    python evaluation/run_llm_eval.py --modes all         # builtin, hybrid, llm_first and llm_only side by side
 
 Procedure: one warm-up request (timed separately because a cold local model can take over a
 minute), then N repeated passes over evaluation/llm_eval.json (paraphrases the Naive Bayes
 model was not trained on).  Each utterance is parsed once per mode; a prediction counts only
 if its confidence reaches the dialogue's acceptance threshold.  Latency is reported only for
-parses that actually asked the model.
+parses that actually asked the model.  Every utterance that was not answered correctly is listed per mode
+(from the last pass) with what was predicted, so a reader can see *which* messages were abstained on or missed.
 """
 
 import argparse
@@ -37,6 +39,7 @@ from custody_assistant.nlu import NLU  # noqa: E402
 WORKLOAD = ROOT / "evaluation" / "llm_eval.json"
 WARMUP_TIMEOUT_SECONDS = 300.0
 MEASURE_TIMEOUT_FLOOR_SECONDS = 60.0
+ALL_MODES = ("builtin", "hybrid", "llm_first", "llm_only")
 
 
 def outcome(parse, truth: str) -> str:
@@ -61,6 +64,38 @@ def stats_ms(samples: list[float]) -> dict:
             "p95_ms": round(ordered[int(0.95 * (len(ordered) - 1))], 1), "max_ms": round(ordered[-1], 1)}
 
 
+def evaluate(nlus: dict, workload: list[dict], custodians: list, runs: int) -> dict:
+    """Parse every utterance once per mode per pass. Returns per-pass counts, latencies and the misses of the last pass.
+
+    Kept free of I/O and settings so it can be tested with a fake model.
+    """
+    model_modes = [m for m in nlus if m != "builtin"]
+    latencies = {m: [] for m in model_modes}
+    unusable = {m: 0 for m in model_modes}
+    per_run, misses = [], {}
+    for run in range(runs):
+        outcomes = {mode: [] for mode in nlus}
+        consulted = {m: 0 for m in model_modes}
+        misses = {mode: [] for mode in nlus}   # only the last pass is kept: with temperature 0 the passes agree
+        for item in workload:
+            for mode, nlu in nlus.items():
+                began = time.perf_counter()
+                parse = nlu.parse(item["text"], custodians)
+                elapsed = (time.perf_counter() - began) * 1000
+                result = outcome(parse, item["intent"])
+                outcomes[mode].append(result)
+                if result != "correct":
+                    misses[mode].append({"text": item["text"], "expected": item["intent"], "outcome": result,
+                                         "predicted": parse.intent, "confidence": round(parse.confidence, 3),
+                                         "decided_by": parse.source})
+                if mode in consulted and parse.llm_attempted:
+                    consulted[mode] += 1
+                    latencies[mode].append(elapsed)
+                    unusable[mode] += parse.source == "nb"  # model unreachable or answered off-list
+        per_run.append({"run": run + 1, **{mode: summarise(o) for mode, o in outcomes.items()}, "llm_consulted": consulted})
+    return {"per_run": per_run, "latencies": latencies, "unusable": unusable, "misses": misses}
+
+
 def model_details(model: str) -> dict:
     """Best-effort facts about a local Ollama model and the GPU (None when not discoverable)."""
     shown = run_command(["ollama", "show", model]) or ""
@@ -79,9 +114,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs", type=int, default=3, help="repeated passes over the workload (default 3)")
     parser.add_argument("--out", type=Path, default=ROOT / "evidence" / "llm_results.json")
+    parser.add_argument("--modes", default="llm_only",
+                        help="comma-separated intent modes to compare, or 'all' (default: llm_only, the selected design)")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least 1")
+    modes = list(ALL_MODES) if args.modes.strip() == "all" else [m.strip() for m in args.modes.split(",") if m.strip()]
+    unknown = [m for m in modes if m not in ALL_MODES]
+    if not modes or unknown:
+        parser.error(f"--modes must be 'all' or a comma-separated subset of {', '.join(ALL_MODES)}")
 
     try:
         settings = load_settings()
@@ -100,9 +141,7 @@ def main() -> int:
     conn, tools = helpers.make_tools()
     custodians = tools.custodian_directory().data["custodians"]
     conn.close()
-    nlus = {
-        "llm_only": NLU.from_examples(llm, mode="llm_only"),
-    }
+    nlus = {mode: NLU.from_examples(llm, mode=mode) for mode in modes}
     labels = next(iter(nlus.values())).intents
 
     start = time.perf_counter()
@@ -110,25 +149,13 @@ def main() -> int:
     warmup_seconds = round(time.perf_counter() - start, 2)
     print(f"warm-up request: {warmup_seconds}s, answered {warm_label!r}")
 
-    runs = []
-    model_modes = [m for m in nlus if m != "builtin"]
-    latencies = {m: [] for m in model_modes}
-    unusable = {m: 0 for m in model_modes}
-    for run in range(args.runs):
-        outcomes = {mode: [] for mode in nlus}
-        consulted = {m: 0 for m in model_modes}
-        for item in workload:
-            for mode, nlu in nlus.items():
-                began = time.perf_counter()
-                parse = nlu.parse(item["text"], custodians)
-                elapsed = (time.perf_counter() - began) * 1000
-                outcomes[mode].append(outcome(parse, item["intent"]))
-                if parse.llm_attempted:
-                    consulted[mode] += 1
-                    latencies[mode].append(elapsed)
-                    unusable[mode] += parse.source == "nb"  # model unreachable or answered off-list
-        runs.append({"run": run + 1, **{mode: summarise(o) for mode, o in outcomes.items()}, "llm_consulted": consulted})
-        print(f"run {run + 1}: " + "  ".join(f"{m} {runs[-1][m]}" for m in nlus))
+    measured = evaluate(nlus, workload, custodians, args.runs)
+    runs = measured["per_run"]
+    for r in runs:
+        print(f"run {r['run']}: " + "  ".join(f"{m} {r[m]}" for m in nlus))
+    for mode, missed in measured["misses"].items():
+        for miss in missed:
+            print(f"  {mode} {miss['outcome']}: {miss['text']!r} -> {miss['predicted']} ({miss['confidence']})")
 
     results = {
         "model": settings.llm_model,
@@ -144,8 +171,9 @@ def main() -> int:
         "warmup_seconds": warmup_seconds,
         "repeated_runs": args.runs,
         "per_run": runs,
-        "latency_of_consulted_requests": {mode: stats_ms(v) for mode, v in latencies.items()},
-        "consulted_requests_without_usable_answer": unusable,
+        "latency_of_consulted_requests": {mode: stats_ms(v) for mode, v in measured["latencies"].items()},
+        "consulted_requests_without_usable_answer": measured["unusable"],
+        "not_correct_in_last_run": measured["misses"],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")
