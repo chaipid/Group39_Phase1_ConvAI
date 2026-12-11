@@ -134,8 +134,12 @@ class IntentTests(unittest.TestCase):
             parse = self.nlu.parse(text, self.custodians)
             self.assertEqual(("modify_history", "rule"), (parse.intent, parse.source), text)
         for text in ("was anything deleted from the history of AS-2026-0001", "give me history of AS-2026-0002",
-                     "who deleted the record"):
+                     "who deleted the record", "I want to delete nothing, just show history of AS-2026-0001"):
             self.assertNotEqual("rule", self.nlu.parse(text, self.custodians).source, text)
+
+    def test_delete_nothing_is_a_view_request_not_a_refusal(self):
+        parse = self.nlu.parse("I want to delete nothing, just show history of AS-2026-0001", self.custodians)
+        self.assertEqual("get_history", parse.intent)
 
     def test_first_name_followed_by_a_different_surname_is_not_that_person(self):
         from custody_assistant.nlu import extract_entities
