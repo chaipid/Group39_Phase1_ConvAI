@@ -61,7 +61,7 @@ disclosed, and every member can explain and reproduce their own work.
 
 | Member | Registration No. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
 |---|---|---|---|---|
-| 1 — Sumanth Reddy P | 2025AA05795 | Language understanding: `nlu.py`, `intent_classifier.py`, `llm_fallback.py`, `guards.py`, intent training/evaluation data, LLM evaluation (`run_llm_eval.py`, `llm_results.json`), `scripts/nlu_inspect.py`, `docs/nlu.md` and their tests | All commits by `sumanth`, from `07ed447` to `fc54c74` (`git log --author=sumanth`) | [signature] / [date] |
+| 1 — Sumanth Reddy P | 2025AA05795 | Language understanding: `nlu.py`, `intent_classifier.py`, `llm_fallback.py`, `guards.py`, intent training/evaluation data, LLM evaluation (`run_llm_eval.py`, `llm_results.json`), `scripts/nlu_inspect.py`, `docs/nlu.md` and their tests | All commits by `sumanth`, from `07ed447` to `fc54c74` (`git log --author=sumanth`) | Sumanth Reddy P / 2026-12-11 |
 | 2 — Chaitra P | 2025AB05200 | [ ] | [ ] | [ ] |
 | 3 — Amith P Kashyap | 2025AA05342 | [ ] | [ ] | [ ] |
 | 4 — Amiya Palai | 2025AA05041 | Interface, configuration, logging and report: `cli.py`, `config.py`, `logging_setup.py`, `run.py`, `__main__.py`, `docs/architecture.md`, `docs/RELEASES.md`, `report/build_report.py`, `report/content.py` and their tests (`tests/test_cli.py`, `tests/test_config.py`); cross-version comparison and bug-fix review (DEF-55 to DEF-61) | All commits by `2025aa05041-amiya`, from `47c861c` to `c4ce368` (`git log --author=2025aa05041`); bug fix 6 in `950a62c` | Amiya Palai / [date] |
