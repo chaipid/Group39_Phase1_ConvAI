@@ -211,5 +211,30 @@ class IntentTests(unittest.TestCase):
         self.assertIsNone(self.nlu.parse("who has AS-2026-0001", self.custodians).polarity)
 
 
+class DamagedSealDetectionTests(unittest.TestCase):
+    """A damaged seal locks the sample for good, so the detector must not fire on damage to something else."""
+
+    def test_damage_to_another_object_is_not_a_damaged_seal(self):
+        from custody_assistant.nlu import seal_reported_damaged
+        for text in ("seal SL-10001 intact, the box is broken", "the seal is fine but the label is torn",
+                     "seal SL-10001, lid is loose", "seal is OK and the bag is ripped"):
+            self.assertFalse(seal_reported_damaged(text), text)
+
+    def test_damage_to_the_seal_is_still_detected(self):
+        from custody_assistant.nlu import seal_reported_damaged
+        for text in ("the seal on the box is broken", "seal of the container is cut", "the seal around the lid is torn",
+                     "the seal was intact but now broken", "box seal is broken", "seal SL-10001, torn",
+                     "seal fine, the box and the seal are broken", "the bag is fine but the seal is ripped"):
+            self.assertTrue(seal_reported_damaged(text), text)
+
+    def test_a_remark_about_the_box_does_not_lock_the_sample(self):
+        session, conn = helpers.make_session()
+        card = session.handle("transfer AS-2026-0001 from Anna Rossi to Ben Okafor seal SL-10001, the box is broken")
+        self.assertNotIn("DAMAGED", card.text)
+        self.assertIn("[SUCCESS]", session.handle("yes").text)
+        row = conn.execute("SELECT current_custodian_id, status FROM samples WHERE sample_id = 'AS-2026-0001'").fetchone()
+        self.assertEqual(("C-003", "ACTIVE"), tuple(row))
+
+
 if __name__ == "__main__":
     unittest.main()
