@@ -9,6 +9,7 @@ Without --pdf only report/report.html is written (open it and use Print -> Save 
 """
 
 import argparse
+import base64
 import ast
 import html
 import json
@@ -270,15 +271,63 @@ def build_html(results: dict) -> str:
     members = [(f"Member {i}", C.MEMBERS[i - 1][0], C.MEMBERS[i - 1][1], role) for i, role in
                enumerate(("Language understanding (NLU)", "Dialogue, replies and the src/ folder structure",
                           "Database, rules, tools and evidence", "Interface, configuration, logging and report"), start=1)]
-    contrib = [(f"Member {i}", C.MEMBERS[i - 1][1], mod, "[mm:ss - mm:ss]", demo, "[commit / file]") for i, (mod, demo) in enumerate((
-        ("nlu.py, guards.py, intent_classifier.py, llm_fallback.py", "NLU.parse on three inputs; masked text and confidence"),
-        ("models.py, identifiers.py, nlg.py, dialogue.py, src/ folder structure", "src/ structure tour; UC2 multi-turn handover; ambiguous-name clarification"),
-        ("db.py, rules.py, tools.py, evaluation scripts", "UC3/UC4 rejections; UC5 approval; evidence"),
-        ("cli.py, config.py, logging_setup.py, report", "startup, replies built from tool results, tests and report")), start=1)]
-    screenshot_boxes = "".join(
-        f'<div class="shot"><span class="ph">[Screenshot {i}: {esc(label)} - capture in BITS Prayogshala]</span></div>'
-        for i, label in enumerate(("application start-up and `help`", "UC2 handover transcript", "UC3/UC4 rejection with incident log",
-                                   "unit-test run (`python -m unittest discover -s tests -v`)", "evaluation run output"), start=1))
+    contrib_rows = (
+        ("nlu.py, guards.py, intent_classifier.py, llm_fallback.py",
+         "NLU.parse on three inputs; masked text and confidence",
+         "nlu.py, intent_classifier.py, llm_fallback.py, guards.py, data/intent_examples.json, evaluation/intent_eval.json, evaluation/llm_eval.json, "
+         "evaluation/run_llm_eval.py, docs/nlu.md, tests/test_nlu.py, test_guards.py, test_llm_fallback.py, test_llm_http.py, test_intent_modes.py",
+         "GitHub user sumanth: 27 commits, 07ed447 to 886794b."),
+        ("models.py, identifiers.py, nlg.py, dialogue.py, src/ folder structure, tests/scenarios.py and helpers",
+         "src/ structure tour; UC2 multi-turn handover; ambiguous-name clarification",
+         "__init__.py, models.py, identifiers.py, nlg.py, dialogue.py, tests/scenarios.py, tests/helpers.py, tests/test_nlg.py, tests/test_dialogue_isolated.py",
+         "GitHub user chaipid. Own modules: c826917, 1ce0daa, cabf953, 26ffdf5, 1dbbc8e, 690e007, 730b96e, 4823853; own parts of 950a62c, 3a1fa86, 1152c15. "
+         "Committed on behalf of the group: cff9397, 673c702, 7a7b43e, 5a80858, 60d61d7, f628051, and other members' files in 950a62c, 1152c15, edf680e, 2096b38."),
+        ("db.py, rules.py, tools.py, evaluation scripts",
+         "UC3/UC4 rejections; UC5 approval; evidence",
+         "db.py, rules.py, tools.py, scripts/view_db.py, evaluation/run_evaluation.py, evaluation/metrics.py, evaluation/environment.py, "
+         "tests/test_scenarios.py, test_rules.py, test_tools.py, docs/make_diagrams.py, evidence/",
+         "GitHub user Amith P Kashyap: 13 commits, 69cf7c6 to af5e207."),
+        ("cli.py, config.py, logging_setup.py, report",
+         "startup, replies built from tool results, tests and report",
+         "cli.py, __main__.py, config.py, logging_setup.py, run.py, docs/architecture.md, docs/RELEASES.md, report/build_report.py, report/content.py, "
+         "tests/test_cli.py, tests/test_config.py",
+         "GitHub user 2025aa05041-amiya: 32 commits, 47c861c to 3584da2."))
+    contrib = [(f"Member {i}", C.MEMBERS[i - 1][1], row[0], "[mm:ss - mm:ss]", row[1], row[3] + " Files: " + row[2])
+               for i, row in enumerate(contrib_rows, start=1)]
+    signatures = ("Sumanth Reddy P / 2026-12-11", "Chaitra P / 2026-12-11", "[signature / date]", "Amiya Palai / [date]")
+    declaration = [(str(i), C.MEMBERS[i - 1][0] + " (" + C.MEMBERS[i - 1][1] + ")", row[2], row[3], signatures[i - 1])
+                   for i, row in enumerate(contrib_rows, start=1)]
+    checklist = [
+        ("\u2610", "Four registered members; approved project and consistent project identity",
+         "Cover page; section 1 and the group members table; the approval is recorded in the Taxila submission."),
+        ("\u2610", "Working code and reproducible setup; no hardcoded credentials",
+         "Section 8 (reproducibility); README.md; .env.example holds placeholders only and .env is git-ignored."),
+        ("\u2610", "Phase-specific technical requirements implemented and tested",
+         "Sections 4 and 6; the scenario table and the unit-test results in section 7."),
+        ("\u2610", "Report PDF, architecture, evidence, results and limitations included",
+         "This report: sections 2, 5, 6, 7 and 9; the evidence folder in the repository."),
+        ("\u2610", "GitHub URL, readable README, commits and phase tag included",
+         "Section 10; repository [URL] with the annotated tag assignment-1."),
+        ("\u2610", "All four individual technical explanations and executable demos included",
+         "Section 10 matrix and the Microsoft Stream recording."),
+        ("\u2610", "Microsoft Stream link opens for faculty; timestamps and contribution matrix match",
+         "[Group: tick after testing the link with a non-member account and checking the timestamps.]"),
+        ("\u2610", "Correct LMS upload and deadline verified",
+         "[Group: tick after the Taxila upload.]")]
+    shot_labels = ("application start-up and `help`", "UC2 handover transcript", "UC3/UC4 rejection with incident log",
+                   "unit-test run (`python -m unittest discover -s tests -v`)", "evaluation run output")
+
+    def screenshot_box(i: int, label: str) -> str:
+        """A real image when evidence/screenshots/screenshot<i>.png|jpg|jpeg exists; otherwise the dashed placeholder."""
+        for ext, mime in (("png", "image/png"), ("jpg", "image/jpeg"), ("jpeg", "image/jpeg")):
+            path = EVIDENCE / "screenshots" / f"screenshot{i}.{ext}"
+            if path.is_file():
+                data = base64.b64encode(path.read_bytes()).decode("ascii")
+                return (f'<figure class="shotimg"><img src="data:{mime};base64,{data}" alt="Screenshot {i}: {esc(label)}">'
+                        f'<figcaption>Screenshot {i}: {esc(label)} (BITS Prayogshala)</figcaption></figure>')
+        return f'<div class="shot"><span class="ph">[Screenshot {i}: {esc(label)} - capture in BITS Prayogshala]</span></div>'
+
+    screenshot_boxes = "".join(screenshot_box(i, label) for i, label in enumerate(shot_labels, start=1))
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Group 39 - Assignment 1 Phase I Report</title>
 <style>
@@ -294,6 +343,7 @@ th {{ background: #e8edf3; }} table.small {{ width: auto; }} tr {{ page-break-in
 pre {{ background: #f5f5f5; border: 1px solid #ccc; padding: 6pt; font-size: 7.8pt; white-space: pre-wrap; word-break: break-word; }}
 figure {{ margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }} figcaption {{ font-size: 9pt; font-style: italic; margin-top: 3pt; }}
 .ph {{ background: #fff3a3; padding: 0 2px; }} .cover {{ min-height: 235mm; page-break-after: always; }}
+.shotimg {{ margin: 8pt 0; page-break-inside: avoid; }} .shotimg img {{ max-width: 100%; border: 1px solid #999; }} .shotimg figcaption {{ font-size: 9pt; color: #444; }}
 .shot {{ border: 1.5px dashed #888; height: 36mm; display: flex; align-items: center; justify-content: center; margin: 6pt 0; text-align: center; }}
 .note {{ border-left: 4px solid #c90; background: #fff8e1; padding: 5pt 8pt; margin: 8pt 0; }}
 </style></head><body>
@@ -449,6 +499,9 @@ Each turn lists the facts the reply must contain; <b>{conv['steps_passed']}/{con
 
 <h2>10. Individual contribution matrix</h2>
 {table(["Member", "Reg. No.", "Technical contribution", "Video timestamp", "Demonstrated component", "Repository evidence"], contrib, caption="Individual contribution matrix")}
+<h3>Individual contribution declaration</h3>
+<p>We declare that the identified contributions are accurate, code and evaluation evidence are authentic, AI assistance is disclosed, and every member can explain and reproduce their own work.</p>
+{table(["Member", "Name and Registration No.", "Owned source files / tasks", "Commit IDs / evidence", "Signature / date"], declaration, caption="Individual contribution declaration")}
 <p>See <code>CONTRIBUTIONS.md</code> for file/function ownership, challenge and resolution per member, and the signed declaration. Links: GitHub <span class="ph">[URL]</span>, Microsoft Stream <span class="ph">[URL]</span>.</p>
 <h3>Repository and snapshots</h3>
 <p>One repository serves both phases. The Phase I submission is the annotated tag <code>assignment-1</code>; Phase II will add <code>assignment-2</code> in the same repository without moving or deleting the first tag
@@ -459,6 +512,9 @@ Each turn lists the facts the reply must contain; <b>{conv['steps_passed']}/{con
 
 <h2>11. Planned Phase II extension</h2>
 {table(["Assigned extension", "How Phase I prepares for it"], C.PHASE2, caption="Phase II extension and how Phase I prepares for it")}
+
+<h2>12. Final student checklist</h2>
+{table(["Done", "Checklist item", "Where it is covered"], checklist, caption="Final student checklist")}
 
 <h2>References</h2>
 <ol>{reference_items}</ol>
