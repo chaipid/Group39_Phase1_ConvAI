@@ -10,7 +10,7 @@
 
 | Member | Registration No. | Module owned | Files / functions | Demonstrated in video | Repository evidence |
 |---|---|---|---|---|---|
-| Member 1 — Sumanth Reddy P | 2025AA05795 | Language understanding | `nlu.py` (`sanitize_input`, `extract_entities`, `NLU.parse`), `intent_classifier.py` (`IntentClassifier`), `llm_fallback.py`, `guards.py` (refusals), `data/intent_examples.json`, `evaluation/intent_eval.json`, `evaluation/llm_eval.json`, `evaluation/run_llm_eval.py`, `tests/test_nlu.py`, `tests/test_guards.py`, `tests/test_llm_fallback.py`, `tests/test_llm_http.py`, `tests/test_intent_modes.py` | [mm:ss – mm:ss] run `NLU.parse` on 3 inputs, show masked text and confidence | [commit IDs] |
+| Member 1 — Sumanth Reddy P | 2025AA05795 | Language understanding | `nlu.py` (`sanitize_input`, `extract_entities`, `NLU.parse`), `intent_classifier.py` (`IntentClassifier`), `llm_fallback.py`, `guards.py` (refusals), `data/intent_examples.json`, `evaluation/intent_eval.json`, `evaluation/llm_eval.json`, `evaluation/run_llm_eval.py`, `evidence/llm_results.json`, `scripts/nlu_inspect.py`, `docs/nlu.md`, `tests/test_nlu.py`, `tests/test_guards.py`, `tests/test_llm_fallback.py`, `tests/test_llm_http.py`, `tests/test_intent_modes.py`, `tests/test_nlu_inspect.py`, `tests/test_llm_eval.py` | [mm:ss – mm:ss] run `scripts/nlu_inspect.py` on 3 inputs (masked text, intent, confidence, source, entities); LLM evaluation results | Module: `07ed447`, `0a785ed`, `70651c6`, `3cc1b88`, `2e1d296`; tests: `f365c03`, `60884d1`, `819f270`; LLM evaluation: `433c6f8`, `a4ace34`, `ac01e88` (3 runs, RTX PRO 4500); fixes and tooling: `04c4f5a`–`fc54c74` (dash normalisation, damaged-seal false positive, `llm_only` abstention, "delete nothing", `nlu_inspect.py`, prompt-injection tests, `--modes all`, `docs/nlu.md`). Bug fixes 2, 4 and 11 in `nlu.py` (see `BUG_FIXES.md`) were pushed in `950a62c` by Chaitra P on behalf of the group |
 | Member 2 — Chaitra P | 2025AB05200 | Dialogue, replies and the `src/` folder structure | `__init__.py` (package marker), `models.py` and `identifiers.py` (the shared contract, started first); `nlg.py` (replies built only from tool results) with `tests/test_nlg.py`; `dialogue.py` (`DialogueSession`, slot filling, pending questions, corrections); `tests/test_dialogue_isolated.py` (dialogue tested alone with fakes); presents the folder-level structure of `src/custody_assistant/`; `tests/scenarios.py` (the scripted conversations); `tests/helpers.py` (shared test fixture) | [mm:ss – mm:ss] `src/` structure tour, multi-turn handover (UC2) and ambiguous-name clarification (S7) | [commit IDs] |
 | Member 3 — Amith P Kashyap | 2025AA05342 | Database, rules, tools, diagrams and evidence | `db.py`, `rules.py`, `tools.py` (`transfer_custody`, `decide_request`), `scripts/view_db.py`, `evaluation/run_evaluation.py`, `evaluation/metrics.py`, `evaluation/environment.py`, `tests/test_scenarios.py` (runs the scripted conversations), `docs/make_diagrams.py` (architecture diagrams), `tests/test_rules.py`, `tests/test_tools.py` | [mm:ss – mm:ss] seal/custodian mismatch rejection (UC3, UC4), supervisor approval (UC5), evidence folder | [commit IDs] |
 | Member 4 — Amiya Palai | 2025AA05041 | Interface, configuration, logging and report | `cli.py`, `config.py`, `logging_setup.py`, `run.py`, `docs/architecture.md`, `docs/RELEASES.md`, `report/build_report.py`, `report/content.py`, `tests/test_cli.py`, `tests/test_config.py` | [mm:ss – mm:ss] startup, replies built from tool results, test run and report | [commit IDs] |
@@ -36,6 +36,9 @@ each member for their own files. History is not rewritten or back-dated.
 * **Member 1:** raw Naive Bayes was ~100 % confident on out-of-domain text ("how do I bake bread"), so low-confidence
   gating never fired. Fix: average the log-likelihood over the number of features, then scale the final confidence by
   vocabulary coverage so unseen words count as missing evidence (`IntentClassifier.predict`, `NLU.parse`).
+  Second challenge: the damaged-seal detector fired on damage to *other* objects ("seal intact, the box is broken"),
+  and a damaged seal locks the sample for good. Fix: ignore the match when another object is named between "seal" and
+  the damage word, unless it only says where the seal is ("the seal on the box is broken") (`seal_reported_damaged`, `4af5749`).
 * **Member 2:** design risk — slot values could leak between cases (a draft for one sample reusing the previous
   custodian when the user switches to another sample). Resolution: a different sample ID clears the draft's slots (`_fill_slots`); covered by
   `ResilienceTests.test_different_sample_does_not_inherit_old_slots`.
@@ -53,7 +56,7 @@ disclosed, and every member can explain and reproduce their own work.
 
 | Member | Registration No. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
 |---|---|---|---|---|
-| 1 — Sumanth Reddy P | 2025AA05795 | [ ] | [ ] | [ ] |
+| 1 — Sumanth Reddy P | 2025AA05795 | Language understanding: `nlu.py`, `intent_classifier.py`, `llm_fallback.py`, `guards.py`, intent training/evaluation data, LLM evaluation (`run_llm_eval.py`, `llm_results.json`), `scripts/nlu_inspect.py`, `docs/nlu.md` and their tests | All commits by `sumanth`, from `07ed447` to `fc54c74` (`git log --author=sumanth`) | [signature] / [date] |
 | 2 — Chaitra P | 2025AB05200 | [ ] | [ ] | [ ] |
 | 3 — Amith P Kashyap | 2025AA05342 | [ ] | [ ] | [ ] |
 | 4 — Amiya Palai | 2025AA05041 | [ ] | [ ] | [ ] |
