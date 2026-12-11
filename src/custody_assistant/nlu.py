@@ -619,6 +619,11 @@ class NLU:
             label = self._llm.classify(masked, self._classifier.intents) if self._llm is not None else None
             if label == UNCLEAR:  # the model abstained: keep no confident intent so the dialogue asks the user to rephrase
                 confidence, source = min(builtin_confidence, LLM_UNCLEAR_CONFIDENCE), "llm"
+                if self._mode == "llm_only":
+                    # The classifier casts no vote in llm_only, so its guess must not survive as the intent either: the
+                    # dialogue reads the intent label even at low confidence (e.g. "cancel" or "greeting" at an open
+                    # question). This makes a model abstention behave exactly like a model outage.
+                    intent = UNCLEAR
             elif label is not None:
                 intent, confidence, source = self._combine(prediction.intent, builtin_confidence, label)
             elif self._mode == "llm_only":
