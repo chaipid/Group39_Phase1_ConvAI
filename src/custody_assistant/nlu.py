@@ -211,6 +211,10 @@ _PLACEHOLDERS = frozenset({"SAMPLEID", "SEALID", "SITEID", "REQNO", "PERSON"})
 _PLACEHOLDER_RE = re.compile(r"\b(?:SAMPLEID|SEALID|SITEID|REQNO|PERSON)\b")
 
 
+# Hyphen, non-breaking hyphen, figure dash, en dash, em dash, minus sign: all read as the ASCII hyphen used in IDs.
+_DASH_TO_HYPHEN = str.maketrans({ch: "-" for ch in "‐‑‒–—−"})
+
+
 class InvalidInput(ValueError):
     """The user's message cannot be processed at all (empty, too long, wrong type)."""
 
@@ -226,6 +230,9 @@ def sanitize_input(text: object, max_chars: int = MAX_INPUT_CHARS) -> str:
     if len(text) > max_chars * 4:  # cheap bound before Unicode work
         raise InvalidInput(f"Message is too long (limit {max_chars} characters).")
     cleaned = unicodedata.normalize("NFKC", text)   # fold look-alike characters (full-width digits, ligatures) to plain ones
+    # NFKC leaves typographic dashes alone, but IDs copied from a PDF, Word or a web page often carry them
+    # ("AS‑2026‑0001" with non-breaking hyphens). Without this they matched no pattern and the ID was silently dropped.
+    cleaned = cleaned.translate(_DASH_TO_HYPHEN)
     cleaned = "".join(ch if ch.isprintable() else " " for ch in cleaned)   # control characters and newlines become spaces
     cleaned = " ".join(cleaned.split())
     if not cleaned:
