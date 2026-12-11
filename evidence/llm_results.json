@@ -3,12 +3,12 @@
   "endpoint_host": "localhost",
   "request_timeout_seconds": 120.0,
   "details": {
-    "ollama_version": "ollama version is 0.34.0",
+    "ollama_version": "ollama version is 0.40.21",
     "architecture": "llama",
     "parameters": "3.2B",
     "quantization": "Q4_K_M",
     "context_length": "131072",
-    "gpu": "NVIDIA GeForce GTX 1050 Ti, 4096 MiB, 536.23"
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell, 32623 MiB, 595.112.13"
   },
   "workload": {
     "file": "evaluation/llm_eval.json",
@@ -21,29 +21,53 @@
   ],
   "batch_size": 1,
   "temperature": 0,
-  "warmup_seconds": 51.27,
-  "repeated_runs": 1,
+  "warmup_seconds": 0.06,
+  "repeated_runs": 3,
   "per_run": [
     {
       "run": 1,
       "llm_only": {
-        "correct": 24,
+        "correct": 20,
         "wrong": 0,
-        "abstained": 0,
+        "abstained": 4,
         "accepted_accuracy": 1.0
       },
       "llm_consulted": {
-        "llm_only": 16
+        "llm_only": 22
+      }
+    },
+    {
+      "run": 2,
+      "llm_only": {
+        "correct": 20,
+        "wrong": 0,
+        "abstained": 4,
+        "accepted_accuracy": 1.0
+      },
+      "llm_consulted": {
+        "llm_only": 22
+      }
+    },
+    {
+      "run": 3,
+      "llm_only": {
+        "correct": 20,
+        "wrong": 0,
+        "abstained": 4,
+        "accepted_accuracy": 1.0
+      },
+      "llm_consulted": {
+        "llm_only": 22
       }
     }
   ],
   "latency_of_consulted_requests": {
     "llm_only": {
-      "n": 16,
-      "mean_ms": 6628.6,
-      "p50_ms": 6423.4,
-      "p95_ms": 8080.7,
-      "max_ms": 8731.7
+      "n": 66,
+      "mean_ms": 48.8,
+      "p50_ms": 47.3,
+      "p95_ms": 60.6,
+      "max_ms": 77.5
     }
   },
   "consulted_requests_without_usable_answer": {
